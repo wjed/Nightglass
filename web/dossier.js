@@ -2,6 +2,7 @@ import {icon} from './icons.js';
 import {caseRecord,sources,payments,leads,assessment,buildReport,limits,method,note,vintage} from './case-file.js';
 import {archiveText,exportCase,esc,link} from './case-report.js';
 import {workflow} from './workflow.js';
+import {createReader,liveMode} from './reader.js';
 
 const $=id=>document.getElementById(id);
 const steps=['Intake','Payments','Review','Leads','Brief'];
@@ -23,11 +24,22 @@ const roles={
 export function createDossier(data,index,globe,ui){
   const record=caseRecord(data,index);
   const root=$('dossier'),canvas=$('overlay');
-  const state={include:false,lead:'holds',payment:1,note:'',share:false};
+  const state={include:false,lead:'holds',payment:0,note:'',share:false};
   let reviewed=false;
   let stage=0,saved=true,pin,how=false;
   const active=()=>!root.hidden;
-  const report=()=>buildReport(record,state,new Date().toISOString());
+  const report=()=>{
+    const r=buildReport(record,state,new Date().toISOString()),draft=reader.draft();
+    if(draft){
+      r.aiDraft=draft;
+      r.workflow=(draft.recorded?'Recorded example from an earlier OpenAI Codex run. No call made in this replay.':
+        'OpenAI Codex generated this draft from selected passages. Verbatim extracts were matched to those passages.')+
+        ' Generated claims require human review. The separate case figures use local arithmetic. No evidence request was sent.';
+    }else if(liveMode){
+      r.workflow='Local case figures only. No model draft is included. No evidence request was sent.';
+    }
+    return r;
+  };
   try{
     const s=JSON.parse(localStorage.getItem(storeKey));
     if(s){
@@ -61,27 +73,61 @@ export function createDossier(data,index,globe,ui){
       <div id="caseScroll"><div id="fileBody" tabindex="-1"></div><div id="caseAI"></div></div>
       <div id="fileActions"></div>
     </div>
-    <div id="caseMapHint">Drag to rotate &nbsp; · &nbsp; Scroll to zoom</div>
+    <div id="caseAtlas" aria-label="Case geography">
+      ${btn('tour',icon('globe',16)+'Tour','tourBtn','aria-label="Tour case locations"')}
+      ${Object.keys(roles).map(c=>btn('place-'+c,c,'atlasPlace','title="'+roles[c][0]+' · '+roles[c][1]+'" aria-label="Visit '+roles[c][0]+'"')).join('')}
+    </div>
     <div class="fileFoot">
       <span>Independent case study <i></i> Historical public records</span>
-      <span>OpenAI workflow concept <i></i> Local examples, no model connected</span>
+      <span>${liveMode?'OpenAI Codex <i></i> Live requests · Public excerpts only':'Offline demo <i></i> Examples and recordings · No model connected'}</span>
       <span id="dossierSaveState"></span>
     </div>`;
   const body=$('fileBody'),scroll=$('caseScroll');
+  let tour=0;
+  const reader=createReader({state,stage:()=>stage,go:navigate,visit,changeScope(include){
+    state.include=include;reviewed=include;save();display(true);
+  }});
+  function stopTour(){
+    clearInterval(tour);tour=0;
+    const b=root.querySelector('[data-do="tour"]');
+    b.innerHTML=icon('globe',16)+'Tour';b.setAttribute('aria-pressed','false');
+  }
+  function visit(code,point){
+    stopTour();
+    if(!code){reset();return}
+    if(stage===1&&!point&&code!=='BD'){
+      state.payment=payments.findIndex(p=>p.code===code);display(true);return;
+    }
+    reset(code,point);
+  }
+  function playTour(){
+    if(tour){stopTour();return}
+    const b=root.querySelector('[data-do="tour"]');
+    b.innerHTML=icon('pause',16)+'Stop';b.setAttribute('aria-pressed','true');
+    const order=['US','PH','LK','BD'];
+    reset(order.shift());
+    tour=setInterval(()=>{
+      if(!order.length){stopTour();reset();return}
+      reset(order.shift());
+    },4400);
+  }
+  for(const event of ['pointerdown','wheel','keydown'])canvas.addEventListener(event,stopTour);
   function geography(){
     if(stage===0||stage===4)return ['BD','indictment'];
     if(stage===1)return [payments[state.payment].code,'indictment'];
     if(stage===2)return state.include?['LK','affidavit']:['LK','indictment'];
     return [leads[state.lead].code,leads[state.lead].source];
   }
-  function reset(){
-    const [code,key]=geography(),[exhibit,role,lat,lon,z]=roles[code];
+  function reset(target,point){
+    const [code,key]=target?[target,point?.source||'indictment']:geography();
+    const [exhibit,role,lat,lon,z]=roles[code];
+    for(const b of root.querySelectorAll('.atlasPlace'))b.setAttribute('aria-pressed',String(b.dataset.do==='place-'+code));
     const place=data.places.find(p=>p.code===code);
-    const oblique=stage>0&&stage<4;
+    const oblique=target?code!=='BD':stage>0&&stage<4;
     pin={...place,id:record.id,exhibit,shortName:code==='BD'?'Bangladesh':exhibit,role:role.toUpperCase(),source:key,oblique};
     globe.show([pin],pin);
     const small=matchMedia('(max-width:760px)').matches;
-    globe.fly(lat,lon,oblique?Math.max(1.58,z)*(small ? .84 : 1):z,1000);
+    globe.fly(lat,lon,oblique?Math.max(1.58,z)*(small ? .84 : 1):z,target?1650:1150);
     $('fileContext').innerHTML=tag('<i></i>'+role+' &nbsp; / &nbsp; '+esc(place.name))+
       '<span>Country marker · No origin or route</span>';
     canvas.setAttribute('aria-label','Interactive Earth. '+place.name+', '+role+'. Country-level context only. Drag or use arrows to rotate, plus or minus to zoom. Select the marker for the source.');
@@ -92,7 +138,10 @@ export function createDossier(data,index,globe,ui){
       civil:['Civil allegation · 226 AD3d 66','waited over six hours to place the holds'],
       joint:['Joint statement · 2019','continue to work together to recover the funds stolen from Bangladesh Bank']
     }[key];
-    $('casePassage').innerHTML=oblique?btn('source-'+key,
+    $('casePassage').innerHTML=point?btn('source-'+key,
+      '<span>['+sources[key].id+'] '+esc(point.locator)+icon('right',15)+'</span>'+
+      (point.extract?'<q>'+esc(point.extract)+'</q>':'<span>Recorded finding</span>'+esc(point.claim)),'passage','aria-haspopup="dialog"'):
+      oblique?btn('source-'+key,
       '<span>['+sources[key].id+'] '+esc(passage[0])+icon('right',15)+'</span><q>'+esc(passage[1])+'</q>','passage','aria-haspopup="dialog"'):'';
   }
   function sourceRow(k,title,spot){
@@ -152,11 +201,11 @@ export function createDossier(data,index,globe,ui){
   }
   function assist(){
     const w=workflow(stage,state);
-    $('caseAI').innerHTML='<div class="aiHeading">'+icon('spark',18)+'<b>OpenAI</b><span>/</span>'+esc(w.name)+'</div>'+
+    $('caseAI').innerHTML='<div id="offlineInfo"><div class="aiHeading">'+esc(w.name)+' · Integration concept</div>'+
       '<p>'+esc(w.role)+'</p>'+
       '<details id="aiDetail" '+(how?'open':'')+'><summary>How this would work</summary>'+
       '<div>'+tag('Proposed instruction')+'<p>'+esc(w.task)+'</p>'+tag('Local example · No model call')+
-      '<pre>'+esc(JSON.stringify(w.result,null,2))+'</pre>'+tag('Human check')+'<p>'+esc(w.check)+'</p>'+link(w.url,'OpenAI documentation')+'</div></details>';
+      '<pre>'+esc(JSON.stringify(w.result,null,2))+'</pre>'+tag('Human check')+'<p>'+esc(w.check)+'</p>'+link(w.url,'OpenAI documentation')+'</div></details></div>';
     const details=$('aiDetail');
     details.ontoggle=()=>{
       if(!details.isConnected||details.open===how)return;
@@ -165,6 +214,7 @@ export function createDossier(data,index,globe,ui){
     };
   }
   function display(keep=false){
+    stopTour();
     const previous=scroll.scrollTop;
     ui.closeMenus();root.dataset.stage=stage;
     for(const [i,b] of [...$('fileSteps').children].entries()){
@@ -179,6 +229,7 @@ export function createDossier(data,index,globe,ui){
       (stage===4?btn('json','JSON','caseBack','title="Export structured case"')+btn('html',icon('download',17)+'Save brief','caseGo','title="Save a printable HTML brief"'):
       stage===2&&!reviewed?btn('compare','Check the FBI affidavit'+arrow,'caseGo'):
       btn('next',['Find the payments','Review the $101M','Choose a lead','Prepare brief'][stage]+arrow,'caseGo'));
+    reader.render();
     $('dossierSaveState').textContent=saved?'Local workspace':'Tab only · Storage unavailable';
     if(!keep)body.focus({preventScroll:true});
     scroll.scrollTop=keep?previous:0;
@@ -187,16 +238,28 @@ export function createDossier(data,index,globe,ui){
   function navigate(i){
     if(i>=0&&i<steps.length){stage=i;display()}
   }
-  function references(key){
+  function references(key,context){
     const docs=Object.entries(sources);
+    stopTour();
+    let preview='';
+    if(context&&context.source===key){
+      const start=context.text.indexOf(context.extract);
+      if(start!==-1){
+        const url=['A145','A146'].includes(context.ref)?sources[key].url.replace('#page=60','#page=61'):sources[key].url;
+        preview='<section class="sourceExcerpt">'+tag('Model input · '+sources[key].name)+
+        '<p>'+esc(context.text.slice(0,start))+'<mark>'+esc(context.extract)+'</mark>'+
+        esc(context.text.slice(start+context.extract.length))+'</p><p>'+link(url,context.locator)+'</p>'+
+        '<small>Retrieved '+esc(context.receipt.fetched)+' · Whitespace normalized</small></section>';
+      }
+    }
     if(key)docs.sort(([a],[b])=>Number(b===key)-Number(a===key));
     $('sourceText').innerHTML='<div class="modal-title"><h2 id="fileSourceTitle">Bangladesh Bank · Sources</h2>'+btn('',icon('close',19),'square','data-dismiss aria-label="Close sources"')+'</div>'+
-      (key?'':'<p>Full case library · Select a record to inspect the passage and its limits. The brief lists only the records used in your assessment.</p>')+
+      preview+(key?'':'<p>Full case library · Select a record to inspect the passage and its limits. The brief lists only the records used in your assessment.</p>')+
       '<div class="caseDocs">'+docs.map(([k,d])=>'<details '+(key===k?'open':'')+'><summary>['+d.id+'] '+esc(d.name)+'</summary>'+
       '<p><b>'+esc(d.kind)+'</b> · '+esc(d.when)+'</p><p>'+esc(d.summary)+'</p><p>'+esc(d.limit)+'</p>'+
       '<p>'+link(d.url,d.title)+'<br>'+esc(d.locator)+'</p></details>').join('')+'</div>'+
       archiveText(record)+'<h3>How to read this reconstruction</h3><p>'+esc(method)+'</p><p>'+esc(limits)+'</p><p>'+esc(note)+'</p>'+
-      '<p>Prepared OpenAI workflow examples use the selected public facts and local arithmetic. No API connection, uploads or agency access. Source check · '+vintage+' UTC.</p>'+
+      '<p>'+(liveMode?'Codex receives your submitted text and selected public passages only. The live reader uses the bank statements, Act 6, optional affidavit ¶¶144–146 and, for the timing lead, two passages from the civil opinion. The DOJ announcement is background only. Exact quote matching cannot verify the reasoning.':'The offline site uses recorded OpenAI examples and local calculations. No model is connected.')+' No agency access. Source check · '+vintage+' UTC.</p>'+
       '<p>Map adapted from NASA Earth Observatory’s 2016 Black Marble (Suomi NPP VIIRS, Miguel Román and Joshua Stevens) and Natural Earth boundaries and relief. Color, clouds and light are illustrative. '+link('https://science.nasa.gov/earth/earth-observatory/earth-at-night/maps/','NASA')+' · '+link('https://www.naturalearthdata.com/','Natural Earth')+'</p>';
     $('reader').setAttribute('aria-label','Case sources');
     $('reader').showModal();$('reader').scrollTop=0;
@@ -217,16 +280,19 @@ export function createDossier(data,index,globe,ui){
     const b=e.target.closest('[data-do]');
     if(!b)return;
     const k=b.dataset.do;
-    if(k==='next'||k==='back')navigate(stage+(k==='next'?1:-1));
+    if(k==='tour')playTour();
+    else if(k.startsWith('place-'))visit(k.slice(6));
+    else if(k==='next'||k==='back')navigate(stage+(k==='next'?1:-1));
     else if(k==='replay'){
       reviewed=false;
-      Object.assign(state,{include:false,lead:'holds',payment:1,share:false});
+      reader.clear();
+      Object.assign(state,{include:false,lead:'holds',payment:0,share:false});
       save();navigate(0);
     }
     else if(k==='home')navigate(0);
     else if(k.startsWith('step'))navigate(+k.slice(4));
     else if(k==='sources')references();
-    else if(k.startsWith('source-'))references(k.slice(7));
+    else if(k.startsWith('source-'))references(k.slice(7),reader.citation(b.dataset.citation));
     else if(k==='full')$('fullscreen').click();
     else if(k==='html'||k==='json')exportCase(report(),k);
     else{

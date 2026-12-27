@@ -1,6 +1,6 @@
 {
   "schema": "nightglass.bangladesh.v1",
-  "createdAt": "2026-12-27T19:39:18.604Z",
+  "createdAt": "2026-12-27T20:19:26.123Z",
   "reviewed": "2026-12-27",
   "record": {
     "id": 842,
@@ -92,7 +92,7 @@
     "code": "PH",
     "source": "civil",
     "question": "When did the branch act?",
-    "fact": "A civil filing alleges that $58.2M remained when a Philippine branch received stop requests and that staff waited over six hours to place holds.",
+    "fact": "A civil filing alleges that $58.2M remained when stop requests were forwarded to a Philippine branch and that staff waited over six hours to place holds.",
     "limit": "The appeal did not resolve those facts. The $58.2M is a disputed balance within the same episode.",
     "request": "Compare the original stop notices, delivery receipts and account hold logs. Normalize timestamps to UTC, retain the original offsets and flag any unexplained interval.",
     "status": "Proposed for human review. No request sent."
@@ -168,7 +168,7 @@
       "locator": "Bangladesh Bank v Rizal · 226 AD3d 60, 66–67",
       "kind": "Civil allegation",
       "url": "https://www.nycourts.gov/reporter/3dseries/2024/2024_01112.htm",
-      "summary": "The opinion recounts the claim that $58.2M remained when stop requests reached the branch and that staff took over six hours to impose holds.",
+      "summary": "The opinion recounts the claim that $58.2M remained when stop requests were forwarded to the branch and that staff took over six hours to impose holds.",
       "limit": "The appeal concerned where the lawsuit could proceed. It did not establish liability, the precise sequence of events or how much could have been saved."
     }
   },

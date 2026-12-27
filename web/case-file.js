@@ -25,7 +25,7 @@ export const sources={
     limit:'The broader case covers other events. Its aggregate figures cannot be assigned to this theft. The release and indictment are related records.'},
   civil:{id:'06',name:'New York appellate court',title:'The timing of the account holds',date:'2024-02-29',when:'29 Feb 2024',locator:'Bangladesh Bank v Rizal · 226 AD3d 60, 66–67',kind:'Civil allegation',
     url:'https://www.nycourts.gov/reporter/3dseries/2024/2024_01112.htm',
-    summary:'The opinion recounts the claim that $58.2M remained when stop requests reached the branch and that staff took over six hours to impose holds.',
+    summary:'The opinion recounts the claim that $58.2M remained when stop requests were forwarded to the branch and that staff took over six hours to impose holds.',
     limit:'The appeal concerned where the lawsuit could proceed. It did not establish liability, the precise sequence of events or how much could have been saved.'}
 };
 export const note='Independent public-source case study. No agency affiliation or endorsement. Charges are allegations. Defendants are presumed innocent unless proven guilty.';
@@ -39,7 +39,7 @@ export const payments=[
 ];
 export const leads={
   holds:{name:'Reconstruct the delay',code:'PH',source:'civil',question:'When did the branch act?',
-    fact:'A civil filing alleges that $58.2M remained when a Philippine branch received stop requests and that staff waited over six hours to place holds.',
+    fact:'A civil filing alleges that $58.2M remained when stop requests were forwarded to a Philippine branch and that staff waited over six hours to place holds.',
     limit:'The appeal did not resolve those facts. The $58.2M is a disputed balance within the same episode.',
     request:'Compare the original stop notices, delivery receipts and account hold logs. Normalize timestamps to UTC, retain the original offsets and flag any unexplained interval.'},
   recovery:{name:'Reconcile recoveries',code:'BD',source:'joint',question:'What remains outstanding?',

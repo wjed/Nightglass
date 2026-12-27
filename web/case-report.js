@@ -10,6 +10,17 @@ export function archiveText(record){
     '. The federal filing also mentions earlier access without dating it here.</p><p>'+esc(a.creator)+' · '+esc(a.title)+' · '+esc(a.published)+
     ' · DOI '+esc(a.doi)+' · '+link(a.license,'CC BY 4.0')+'. Adapted to show selected dates and receiver categories.</p>';
 }
+function draftHTML(r){
+  const d=r.aiDraft;
+  if(!d)return '';
+  return '<h1>Supervisor draft</h1><p class="tag">'+(d.recorded?'Recorded example':'Generated on request')+
+    ' · '+esc(d.cliModel||d.provider)+' · '+esc(d.createdAt)+' · Human review required</p>'+
+    d.points.map(p=>'<section><p>'+esc(p.claim)+'</p><p class="source">'+link(
+      ['A145','A146'].includes(p.ref)?r.sources[p.source].url.replace('#page=60','#page=61'):r.sources[p.source].url,
+      '['+r.sources[p.source].id+'] '+p.locator)+(p.extract?' · <q>'+esc(p.extract)+'</q>':'')+'</p></section>').join('')+
+    '<aside><b>Limit</b> '+esc(d.gap)+'</aside><p><b>Proposed check</b> '+esc(d.followUp)+'</p>'+
+    '<p>Selected passages · '+esc(d.passages.join(', '))+'</p><h2>Case figures for cross-checking</h2>';
+}
 export function caseHTML(r){
   const a=r.assessment,docs=Object.values(r.sources).sort((x,y)=>x.id.localeCompare(y.id));
   return `<!doctype html><html lang="en"><head><meta charset="utf-8">
@@ -29,7 +40,8 @@ export function caseHTML(r){
   .source a:after{content:"  " attr(href);font-size:9pt;display:block}h1,h2,h3{break-after:avoid}}
   </style></head><body><main>
   <header><strong>Nightglass</strong><span>Historical intelligence brief · #842</span></header>
-  <p class="tag">4 FEB 2016 &nbsp; / &nbsp; BANGLADESH BANK</p><h1>${esc(a.title)}</h1>
+  <p class="tag">4 FEB 2016 &nbsp; / &nbsp; BANGLADESH BANK</p>${draftHTML(r)}
+  ${r.aiDraft?'<h2>'+esc(a.title)+'</h2>':'<h1>'+esc(a.title)+'</h1>'}
   <p class="lede">${esc(a.text)} [04${r.includeAffidavit?', 02':''}]</p>
   <aside>${esc(a.qualification)} [03]</aside>
   <h2>What the figures measure</h2><p>Approximate USD millions · Federal indictment [04]</p>

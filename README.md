@@ -6,7 +6,38 @@ Prosecutors alleged a $951 million attempted theft. A supervisor needs a loss fi
 
 [![Nightglass showing the Bangladesh Bank investigation on a color Earth](previews/Nightglass.png)](https://wjed.github.io/Nightglass/)
 
-Nightglass is an independent prototype for an FBI analyst workflow. One case connects a 3D globe, source passages and a supervisor brief. The OpenAI features are **proposed integrations**. The examples are prepared locally, the arithmetic runs in the browser and the analyst controls which evidence supports the brief. No model receives data and no request is sent to an agency or bank.
+Nightglass is an independent prototype for investigating a historical case from a 3D globe. Ask a question, inspect the supporting text, move to the institution involved and prepare a cited supervisor brief.
+
+| Experience | How to open it | What happens |
+|---|---|---|
+| **Live on your machine** | [Start Nightglass Live.cmd](<Start Nightglass Live.cmd>) or `python serve.py --live` after [setup](#launch-and-restart) | Your submitted question and selected passages go to OpenAI through the signed-in Codex CLI. You can generate a new brief. |
+| **[Public demo](https://wjed.github.io/Nightglass/)** | GitHub Pages or [Start Nightglass.cmd](<Start Nightglass.cmd>) | Offline workflow with two labeled, previously generated examples. Visitors have no access to the presenter's account. |
+
+## Try the live investigation
+
+1. Use **Tour** to visit the United States, Philippines, Sri Lanka and Bangladesh, or select a country. The globe shows the account owner, custodian and destinations at country level. It makes no claim about attacker location or physical routes.
+2. In **Review**, select **Check the FBI affidavit**. Ask “What happened to the $20 million sent to Sri Lanka?” A live finding has a citation, supporting quote and, where relevant, a country button. Choose the citation to see the full selected paragraph with the extract highlighted, its retrieval time and a link to the original.
+3. Select **Brief this question** and **Generate brief**. Alternatively, choose a lead and generate a draft from **Brief**. **Save AI brief** exports the generated assessment with reviewed case figures for comparison. **JSON** includes the source hashes, passage IDs and generated findings. Review before relying on either.
+4. Exclude the affidavit or change leads. The previous draft is invalidated. Try “What was the final net loss after all recoveries?” The selected material cannot establish a final number.
+
+On the public site, use **Brief → Replay** for a fresh start, then **View recorded answer** in Intake. Include the affidavit in Review, leave **Reconstruct the delay** selected and choose **Brief → View recorded AI brief**. The two [recordings](web/recordings.js) match specific evidence selections. They retain the generated text, source locators and timestamps. Local receipts and verbatim extracts are omitted. [Recorded brief](https://wjed.github.io/Nightglass/previews/AI.html) · [Live intake](previews/Live.png) · [Recorded answer](previews/Recorded.png)
+
+## What the model reads
+
+[Preparation](tools/cache_case.py) extracts ten passages from five public documents. It normalizes whitespace and pins the extracted text by SHA-256. The [local reader](case_ai.py) supplies the applicable passages to [Codex in non-interactive mode](https://developers.openai.com/codex/noninteractive/) for each request. This is a bounded selection of original text. The model does not browse the internet or search every page of the filings.
+
+| Passages | Scope |
+|---|---|
+| F1–F2 and J1–J2 | Two paragraphs each from the 2016 Fed statement and 2019 joint statement |
+| I6 | Federal indictment, PDF p. 17, Act 6 |
+| A144–A146 | FBI affidavit, PDF pp. 60–61, only with the affidavit included |
+| C1–C2 | Two paragraphs from the civil opinion about the timing of the holds, only for the timing lead |
+
+The DOJ press release is background only. Its automated retrieval returned a verification page. The model receives no release text, archive rows, analyst notes or previous chat. **Brief this question** reuses the question as an editable focus. Each submission uses your Codex allowance. The model label, when available, comes from the CLI. This app does not independently verify provider routing.
+
+Live requests run one at a time from a loopback-only server with a per-launch token, same-origin checks, rate limit and timeout. The CLI runs in a temporary directory with a read-only sandbox, ephemeral sessions, web search disabled and tools such as shell, apps and browser disabled. The app checks each finding's source and short quote against the selected text. That cannot establish that an interpretation is correct. Generated claims, limitations and suggested follow-ups need human review. No request goes to a bank or agency.
+
+Use only public questions. The local launcher sends the text you submit to OpenAI. It does not store a question history. Browser memory holds outputs until cleared or reloaded. Exports may contain generated text reflecting the question. Keep the server local, never forward its port, and stop it after the demonstration.
 
 ## Walk through the case
 
@@ -18,9 +49,9 @@ Nightglass is an independent prototype for an FBI analyst workflow. One case con
 
 Use **F** for full screen. Left and right arrows move through the case, or rotate Earth when the globe has focus. **Esc** closes an open panel or returns to intake. [Laptop](previews/BriefSlide.png) · [Phone](previews/Phone.png) · [Mobile review](previews/PhoneReview.png) · [Export preview](previews/Report.png)
 
-## Where OpenAI could help
+## Possible API architecture
 
-Expand **How this would work** at any stage to see the proposed instruction, example fields and analyst check. Change the payment, evidence or lead to change the example. [Local implementation](web/workflow.js).
+The live implementation uses Codex with a structured response schema. The table describes a possible future API implementation. On the offline site expand **How this would work** at any stage to see the proposed instruction, example fields and analyst check. Change the payment, evidence or lead to change the example. [Local implementation](web/workflow.js).
 
 | Stage | Proposed integration | Human or application check |
 |---|---|---|
@@ -44,7 +75,11 @@ The [archive guide](ARCHIVE.md) covers the wider historical dataset, query compa
 
 ## Launch and restart
 
-For local use, start Python 3 and open a modern WebGL 2 browser with graphics acceleration and gzip DecompressionStream support. All map assets and data are bundled. Only external links need internet access on localhost. No account or key is required.
+**Live prerequisites.** Use Python 3.10+, a current Codex CLI signed in with ChatGPT, network access and the prepared cache on the presenting machine. A fresh clone or ZIP excludes the cache. With Requests, PyMuPDF and Beautiful Soup available, run `python tools/cache_case.py --fetch` once to fetch the five public documents. Running the same script without `--fetch` rebuilds from cached originals. If the extracted wording changes, review it against the original before accepting any new digest. No key is needed. The default live address is [127.0.0.1:8766](http://127.0.0.1:8766/). Keep the console open. Stop with **Ctrl+C** and rerun the same launcher to restart.
+
+**Offline prerequisites.** No Codex, document cache or third-party Python modules required.
+
+For local use, start Python 3 and open a modern WebGL 2 browser with graphics acceleration and gzip DecompressionStream support. All map assets and data are bundled. Only external links need internet access on localhost. No account or key is required for this mode.
 
 On Windows, extract the repository and double-click **Start Nightglass.cmd**. From a terminal, use the following commands.
 
@@ -82,6 +117,7 @@ European Repository of Cyber Incidents (EuRepoC). (2024). *Global Dataset of Cyb
 With the server running, execute these commands from the project folder.
 
 ```powershell
+node tests/reader.cjs  # Recorded workflow on offline server
 node tests/dossier.mjs
 node tests/dossier.cjs
 node tests/pages.cjs
@@ -99,6 +135,8 @@ node tests/planet.cjs
 node tests/briefing.cjs
 node tests/archive.cjs
 ```
+
+For the live server, run `python tests/test_case_ai.py` with the prepared cache to check document selection, citation rejection, abstention handling, request limits and origin checks. Run `node tests/reader.cjs --fixture` with the live launcher at port 8766 to exercise the UI with intercepted test responses. Neither performs inference. **Only** `node tests/reader.cjs --live` submits a real question and brief to OpenAI. It uses your plan allowance and the answers can vary.
 
 Browser checks use existing Chrome and Puppeteer Core. Override `CHROME_PATH`, `PUPPETEER_CORE` or `NIGHTGLASS_URL` if needed. Use a bare origin without a trailing slash. The dossier tests exercise both receiver IDs, eight brief combinations, 120 workflow examples, globe selection, evidence withdrawal, switching leads, note visibility, replay, reload and HTML and JSON exports. They check all five stages at 12 viewport sizes in Chrome and reject unexpected external requests.
 
