@@ -1,0 +1,36 @@
+{
+  "title": "FBI 2025 IC3 Annual Report, International Complaint Countries",
+  "url": "https://www.ic3.gov/AnnualReport/Reports/2025_IC3Report.pdf#page=24",
+  "page": 24,
+  "year": 2025,
+  "retrievedAt": "2026-12-22T22:38:50.957Z",
+  "sha256": "7d1fe453237654d2edcf89b0dd6b8b4b2e633fc1d5d5cfbd7dad5f7c1604a0a2",
+  "limitations": [
+    "The table covers the 20 countries outside the United States with the most complaints received by IC3 in 2025. Countries outside this list may also have reports.",
+    "Complaints include suspected fraud and may include duplicate filings. Counts can change and do not establish how many attacks occurred or how many people were affected.",
+    "Country reflects information supplied by the complainant. Pins are illustrative inland points chosen for this map. The demo groups Turkey with Asia.",
+    "The table provides no event times, network routes, attacker locations or attribution. See Appendix C on page 62 for reporting limitations."
+  ],
+  "countries": [
+    {"code": "CA", "name": "Canada", "count": 7479, "lat": 55, "lon": -107, "region": "North America"},
+    {"code": "IN", "name": "India", "count": 5879, "lat": 22, "lon": 79, "region": "Asia"},
+    {"code": "JP", "name": "Japan", "count": 5764, "lat": 36, "lon": 138, "region": "Asia"},
+    {"code": "GB", "name": "United Kingdom", "count": 4106, "lat": 53, "lon": -2, "region": "Europe"},
+    {"code": "DE", "name": "Germany", "count": 3056, "lat": 51, "lon": 10, "region": "Europe"},
+    {"code": "PH", "name": "Philippines", "count": 2725, "lat": 16, "lon": 121, "region": "Asia"},
+    {"code": "BR", "name": "Brazil", "count": 2686, "lat": -10, "lon": -53, "region": "South America"},
+    {"code": "FR", "name": "France", "count": 2326, "lat": 47, "lon": 2, "region": "Europe"},
+    {"code": "CO", "name": "Colombia", "count": 2222, "lat": 4, "lon": -73, "region": "South America"},
+    {"code": "AU", "name": "Australia", "count": 2069, "lat": -25, "lon": 134, "region": "Oceania"},
+    {"code": "MX", "name": "Mexico", "count": 1654, "lat": 23, "lon": -102, "region": "North America"},
+    {"code": "ZA", "name": "South Africa", "count": 1532, "lat": -30, "lon": 24, "region": "Africa"},
+    {"code": "PK", "name": "Pakistan", "count": 1514, "lat": 30, "lon": 69, "region": "Asia"},
+    {"code": "NG", "name": "Nigeria", "count": 1219, "lat": 9, "lon": 8, "region": "Africa"},
+    {"code": "GR", "name": "Greece", "count": 1205, "lat": 39.5, "lon": 22, "region": "Europe"},
+    {"code": "IR", "name": "Iran", "count": 1101, "lat": 32, "lon": 54, "region": "Asia"},
+    {"code": "CN", "name": "China", "count": 1030, "lat": 35, "lon": 105, "region": "Asia"},
+    {"code": "ES", "name": "Spain", "count": 993, "lat": 40, "lon": -4, "region": "Europe"},
+    {"code": "TR", "name": "Turkey", "count": 944, "lat": 39, "lon": 35, "region": "Asia"},
+    {"code": "IT", "name": "Italy", "count": 918, "lat": 43, "lon": 12, "region": "Europe"}
+  ]
+}

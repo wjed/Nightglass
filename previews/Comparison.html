@@ -1,0 +1,108 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Investigation brief · Nightglass</title><style>
+  *{box-sizing:border-box}body{margin:0;background:#edf0f2;color:#26292d;font:15px/1.5 'Segoe UI',Arial,sans-serif;overflow-wrap:anywhere}
+  main{max-width:900px;margin:32px auto;background:white;padding:5% 6%;border-top:5px solid #32363a}
+  header,.kicker,dt{color:#5d6368}header{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px}
+  .kicker,header strong{font-size:.8em;text-transform:uppercase;font-weight:650;letter-spacing:.08em}
+  h1,h2,h3,.kicker{break-after:avoid}h1,h2{line-height:1.2;letter-spacing:-.025em;margin:.35em 0}
+  h1{font-size:2.1em}h2{font-size:1.4em}h3{font-size:1em;margin:1.1em 0 .25em}
+  article,footer{padding-top:1.55em;margin-top:1.65em;border-top:2px solid #42474d}
+  dl,p,ul{margin:.4em 0 .8em}dl>div{display:grid;grid-template-columns:10em 1fr;gap:10px;padding:3px 0;break-inside:avoid}
+  dd{margin:0}aside{margin:1em 0;padding:.75em 1em;background:#f6f7f8;border-left:3px solid #5d6368}
+  aside div{white-space:pre-wrap}aside strong{color:#42474d}ul{padding-left:1.3em}li{margin-bottom:.25em}
+  .claim,.file{border-top:1px solid #d2d6d9;padding-top:.65em;break-inside:avoid}
+  .claim,footer{font-size:.93em}.warn{color:#42474d;font-weight:600}a{color:#42474d}
+  .breakdown{display:grid;grid-template-columns:1fr 1.1fr;gap:18px;font-size:.9em}
+  .breakdown ul{padding:0}.breakdown li{display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid #e2e5e8;padding:3px 0;break-inside:avoid}
+  .yearBuckets ul{columns:2;column-gap:12px}.citations{font-size:.88em;overflow-wrap:anywhere}
+  .citations h4{margin:10px 0 4px}.citations ol{padding-left:24px;margin-top:6px}
+  .rowEvidence{border-top:1px solid #d2d6d9;padding:6px 0}
+  .rowEvidence summary{cursor:pointer;color:#42474d}
+  .pairYears table{width:100%;border-collapse:collapse;font-size:13px;text-align:right}
+  .pairYears th,.pairYears td{padding:4px 8px;border-bottom:1px solid #e2e5e8}
+  .pairYears th:first-child{text-align:left}
+  .receiverSides{display:grid;grid-template-columns:1fr 1fr;gap:18px;font-size:13px}
+  .receiverSides h3 span{font-weight:400;margin-left:8px}
+  .receiverSides ul{list-style:none;padding:0}.receiverSides li{border-top:1px solid #e2e5e8;padding:6px 0;break-inside:avoid}
+  .receiverSides li span{display:block}.receiverSides code{color:#5d6368}
+  @media(max-width:620px){.breakdown,.receiverSides{display:block}}
+  code{display:block;font-size:.91em}p,li{orphans:2;widows:2}
+  @media(max-width:570px){main{margin:0;padding:20px}dl>div{display:block}dt{font-size:.87em}h1{font-size:1.6em}}
+  @page{margin:16mm}@media print{body{background:white;font-size:10pt}main{margin:0;max-width:none;padding:12pt 0}a{text-decoration:none}}
+
+header strong,header b{font-size:12px;font-weight:650;text-transform:uppercase;letter-spacing:.1em}
+header strong:before,header b:before{content:"";display:inline-block;vertical-align:-4px;
+  width:21px;height:20px;margin-right:9px;background:currentColor;
+  clip-path:polygon(0 0,0 100%,25% 100%,25% 45%,0 0,15% 0,52% 100%,85% 100%,48% 0,15% 0,75% 0,75% 55%,100% 100%,100% 0)}
+h1,h2{font-family:"Segoe UI Variable Display","Segoe UI",Helvetica,Arial,sans-serif;font-weight:550}
+a{text-underline-offset:3px}
+@media screen{
+  :root{color-scheme:dark}
+  body{background:#08090a;color:#d2d6da}
+  main{background:#111315;border:1px solid #323437;margin:24px auto;padding:clamp(20px,5vw,64px)}
+  header{border-top:0;border-bottom:1px solid #494d50;padding:0 0 20px;margin-bottom:24px}
+  h1,h2,h3,header strong,header b,aside strong,.lede{color:#f5f6f7}
+  .tag,.kicker,dt,header,footer,.source,.receiverSides code{color:#adb4ba}
+  .tag,.kicker,code{font-family:Consolas,monospace}
+  a,code,.rowEvidence summary{color:#e5e9ed}
+  aside,.caution{color:#e7e9eb;border-left:2px solid #abaeb2;background:#1d2023;padding:12px 18px}
+  .warn{color:#f5f5f5}
+  section,article,footer,.claim,.file,.rowEvidence,.pairYears th,.pairYears td,.receiverSides li,.breakdown li{border-color:#414447}
+  @media(max-width:700px){main{margin:0;border:0}}
+}
+@media print{header strong:before,header b:before{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style></head><body><main>
+    <header><strong>Nightglass · Investigation brief</strong><span>Exported 2026-12-27T00:36:30.640Z</span></header>
+    <h1>Investigation brief</h1>
+    <p>0 collected incidents · EuRepoC V1.2 · Published 2024-05-03 · CC BY 4.0</p>
+
+    <section><h2>Frozen query comparison</h2>
+    <p>EuRepoC 1.2.0 · DOI 10.5281/zenodo.11108195 · Distinct incident IDs</p>
+    <dl><div><dt>A</dt><dd>1</dd></div><div><dt>B</dt><dd>1</dd></div><div><dt>Shared</dt><dd>1</dd></div><div><dt>A only</dt><dd>0</dd></div><div><dt>B only</dt><dd>0</dd></div></dl>
+    <h3>Query A</h3><dl><div><dt>Frozen at</dt><dd>2026-12-27T00:36:26.493Z</dd></div><div><dt>Region</dt><dd>Global</dd></div><div><dt>Receiver</dt><dd>Canada (CA)</dd></div><div><dt>Search</dt><dd>#3158</dd></div><div><dt>Start date</dt><dd>All dates, including unknown</dd></div><div><dt>Target category</dt><dd>Critical infrastructure</dd></div></dl><h3>Query B</h3><dl><div><dt>Frozen at</dt><dd>2026-12-27T00:36:26.584Z</dd></div><div><dt>Region</dt><dd>Global</dd></div><div><dt>Receiver</dt><dd>United States (US)</dd></div><div><dt>Search</dt><dd>#3158</dd></div><div><dt>Start date</dt><dd>All dates, including unknown</dd></div><div><dt>Target category</dt><dd>State institutions / political system</dd></div></dl>
+    <ul><li>Each frozen query counts distinct incident IDs, including unmapped records. Shared IDs occur in both queries. A only and B only exclude the shared IDs.</li><li>Country and category must match the same receiver row within each query. A shared incident can match different receiver rows in A and B.</li><li>Historical reporting reflects selection and coverage biases. Counts cannot establish attack rates, causal change, live activity, origins or physical paths.</li><li>Each side shows the country and category from each matching EuRepoC Receiver Dataset V1.2 CSV row, identified by its id. Repeated pairs retain separate row IDs and count once per incident. The columns are independent. Row positions do not indicate a relationship across queries.</li></ul>
+    <h3>Coded start years · A vs. B</h3><div class="pairYears"><p>EuRepoC V1.2 · May 2024 snapshot. Each distinct ID counts once per query by earliest coded access or attempt. Unknown means no coded start. Years absent from both sides are omitted. Coverage varies and 2024 ends on 2 May. Historical reporting cannot establish live rates, causes or origins.</p>
+    <table aria-label="Distinct incident IDs by coded start year"><thead><tr><th scope="col">Start year</th>
+    <th scope="col">A · n = 1</th><th scope="col">B · n = 1</th></tr></thead>
+    <tbody><tr><th scope="row">Unknown</th><td>1</td><td>1</td></tr></tbody></table></div>
+    <h3>Matching receiver rows by shared incident</h3>
+    <details class="rowEvidence"><summary>#3158 · Why both?</summary><div class="receiverSides"><section data-side="a">
+      <h3>Query A <span>1 row</span></h3>
+
+      <p>Only rows satisfying this query’s receiver constraints are shown.</p>
+      <ul><li><div><b>Canada</b>
+        <span>Critical infrastructure</span></div><code>3158_1_0</code></li></ul>
+    </section><section data-side="b">
+      <h3>Query B <span>1 row</span></h3>
+
+      <p>Only rows satisfying this query’s receiver constraints are shown.</p>
+      <ul><li><div><b>United States</b>
+        <span>State institutions / political system</span></div><code>3158_0_0</code></li></ul>
+    </section></div></details>
+    <details><summary>Shared · 1 ID</summary><p>3158</p></details><details><summary>A only · 0 IDs</summary><p>No matching IDs</p></details><details><summary>B only · 0 IDs</summary><p>No matching IDs</p></details>
+    </section>
+    <h3>Interpretation and limits</h3><ul><li>This historical snapshot covers January 2000 through 2 May 2024. Public reporting and selection bias limit coverage. The selected records provide no live telemetry.</li><li>Count each incident once globally and once per receiver country. Country totals overlap. A receiver label does not establish a network path or attack origin.</li><li>Reported titles and attributions may be disputed. Political statements, alleged actors and country labels do not prove responsibility or geographic origin.</li><li>Start and end mark the earliest and latest coded access or attempt. Reporting dates can differ. Source dates may be approximate. Missing dates remain unknown. Saved and exported timestamps come from the local clock and describe only the analyst workflow.</li></ul>
+    <h2>Query summaries</h2><ul><li>The denominator is all distinct EuRepoC incident IDs matching the query, including records without country points. Only populated buckets and the unknown start bucket are shown.</li><li>Each ID belongs to one coded start year or Unknown. Start is the earliest coded access or attempt. It can be approximate and differs from the reporting date. The 2024 snapshot ends on 2 May.</li><li>Count an ID once per target category on matching receiver rows. Country and category must match that same row. Country and category totals overlap and cannot be added. Blank and “Not available” categories are grouped as Unavailable. The source code “Unknown” remains separate.</li></ul>
+    <section><h3>Current query at export</h3>
+      <dl><div><dt>Region</dt><dd>Global</dd></div><div><dt>Receiver</dt><dd>United States (US)</dd></div><div><dt>Search</dt><dd>#3158</dd></div><div><dt>Start date</dt><dd>All dates, including unknown</dd></div><div><dt>Target category</dt><dd>State institutions / political system</dd></div></dl><strong>1 distinct incident IDs in this query</strong>
+      <div class="breakdown">
+    <section><h3>Coded start year</h3><div class="yearBuckets"><ul><li><span>Unknown</span><b>1</b></li></ul></div></section>
+    <section><h3>Target category</h3><div class="categoryBuckets"><ul><li><span>State institutions / political system</span><b>1</b></li></ul></div></section>
+  </div></section>
+
+    <footer><h2>Source and method</h2>
+    <p>European Repository of Cyber Incidents (EuRepoC) (2024). <em>Global Dataset of Cyber Incidents V.1.2</em> (version 1.2.0) [Dataset].
+    <a rel="noreferrer" href="https://doi.org/10.5281/zenodo.11108195">https://doi.org/10.5281/zenodo.11108195</a> · <a rel="noreferrer" href="https://zenodo.org/records/11108195">https://zenodo.org/records/11108195</a><br>CC BY 4.0 · <a rel="noreferrer" href="https://creativecommons.org/licenses/by/4.0/">https://creativecommons.org/licenses/by/4.0/</a></p>
+    <p>Selected fields, preserved receiver country and category pairs with their original row IDs, regrouped attribution codes, joined geographic labels to map points and counted distinct incident IDs. Split references on semicolon-space and removed duplicate and unavailable entries within each source field. Use the global ID to find the source incident, incident_id for receiver rows and attribution_id for each statement. Analyst notes are separate from the cited data.</p>
+    <p>Date definitions · EuRepoC codebook V1.2, p. 2 · <a rel="noreferrer" href="https://eurepoc.eu/wp-content/uploads/2023/07/EuRepoC_Codebook_1_2.pdf">https://eurepoc.eu/wp-content/uploads/2023/07/EuRepoC_Codebook_1_2.pdf</a></p>
+    <h3>Replaying the queries</h3><ul><li>Combine filters with AND. Empty filters impose no restriction. Region, country and target category must match the same receiver row. An unavailable category matches a blank or missing category. The unmapped option selects incidents without any mapped country.</li><li>A number or #ID matches an incident ID. An exact country name or two-letter code restricts receiver rows. Other text matches a case-insensitive substring of the reported title, incident type, eligible receiver label, alleged actor or attribution issuer.</li><li>Use the coded start date. A year and a date range are alternatives. Both range bounds are inclusive. Include missing starts in a range only when includeUnknown is true. The blank year selects only missing starts.</li><li>Match an exact incident type code. An unavailable type has no known code. Attribution basis and type must match the same claim. An unavailable attribution field matches a missing value on that claim.</li><li>Each record retains the query and unique match count at collection. The JSON export includes the sorted matching incident IDs.</li></ul>
+    <h3>Original files</h3><div class="file"><strong>EuRepoC_Global_Database_1.2.csv</strong>
+      <div>Retrieved 2026-12-22T22:55:22+00:00</div><code>SHA-256 b10019b2df9e450b8f9fa7d89ba37daca4aab5e216fcf92e19cace503651eab5</code>
+      <code>MD5 9956c2519605ed0d0de673c99cc53b23</code></div><div class="file"><strong>EuRepoC_Receiver_Dataset_1.2.csv</strong>
+      <div>Retrieved 2026-12-22T22:56:08+00:00</div><code>SHA-256 ae4e9aa21184ca2106d5405807a7797e0796278c97c71f987116709e5c7319d0</code>
+      <code>MD5 7abfea8bbf3e953a403d937ae61828ce</code></div><div class="file"><strong>EuRepoC_Attribution_Dataset_1.2.csv</strong>
+      <div>Retrieved 2026-12-22T22:56:09+00:00</div><code>SHA-256 8168ab7e872ad0c43496e368d3a3546e2c5f41c266bc8d68b5cfa8eeaf5ec67a</code>
+      <code>MD5 dc8a1ef57c002e8cbd02c23881ad523c</code></div>
+    </footer></main></body></html>

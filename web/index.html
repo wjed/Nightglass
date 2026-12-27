@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#090a0b">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <link rel="icon" href="./mark.svg">
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./history.css">
+  <link rel="stylesheet" href="./investigate.css">
+  <link rel="stylesheet" href="./briefing.css">
+  <link rel="stylesheet" href="./dossier.css">
+  <title>Nightglass · Public incident atlas</title>
+</head>
+<body>
+  <div id="viewport"></div>
+  <canvas id="planet" aria-hidden="true"></canvas>
+  <canvas id="overlay" tabindex="0" aria-label="Interactive Earth. Rotate with arrow keys or drag. Zoom with plus and minus or scroll. Select a route or use the event log."></canvas>
+  <div id="tooltip" hidden></div>
+  <header>
+    <div class="brand"><img src="./mark.svg" alt="">Nightglass</div>
+    <nav aria-label="Dataset">
+      <button id="simTab" aria-pressed="true" data-icon="globe">Event map</button>
+      <button id="archiveTab" aria-pressed="false" data-icon="archive">Incident archive</button>
+      <button id="ic3Tab" aria-pressed="false" data-icon="reports">Public reports</button>
+    </nav>
+    <div class="actions">
+      <button id="openFile" data-icon="folder" title="The Lazarus file" hidden>Case study</button>
+      <button id="sources" title="Data sources and limitations" aria-label="Data sources and limitations" data-icon="database"><span>Sources</span></button>
+      <button id="fullscreen" class="square" title="Full screen (F)" aria-label="Full screen" data-icon="expand" data-size="20"></button>
+    </div>
+  </header>
+  <main>
+    <aside id="overview" aria-label="Map overview">
+      <div id="status"><i></i><span>Simulated data</span></div>
+      <div class="popover-wrap">
+        <button id="regionButton" data-menu="regions" aria-haspopup="true" aria-expanded="false">
+          <span id="regionLabel">Global view</span><span data-icon="down" data-size="20"></span>
+        </button>
+        <div class="popup" id="regions" hidden></div>
+      </div>
+      <section id="summary">
+        <div class="stats"><b id="metric">42</b><span id="unit">simulated events</span></div>
+        <div id="segments"></div>
+        <div id="legend" aria-label="Filter by event type"></div>
+        <div id="explain"></div>
+      </section>
+    </aside>
+    <div id="locator">
+      <div><span>View center</span><output id="viewCenter"></output></div>
+      <canvas width="440" height="220" id="worldMap" role="application" tabindex="0" aria-label="World locator. Click or use arrows to move the globe without changing filters." title="Jump to a view · Filters stay applied"></canvas>
+    </div>
+    <div id="maptools">
+      <div class="toolset">
+        <button id="zoomIn" title="Zoom in" aria-label="Zoom in" data-icon="add" data-size="20"></button>
+        <button id="zoomOut" title="Zoom out" aria-label="Zoom out" data-icon="minus" data-size="20"></button>
+        <button id="reset" title="Reset view" aria-label="Reset view" data-icon="locate"></button>
+      </div>
+      <div class="toolset popover-wrap">
+        <button id="spin" title="Auto-rotate" aria-label="Auto-rotate" aria-pressed="false" data-icon="spin"></button>
+        <button id="layersButton" title="Map layers" aria-label="Map layers" data-menu="layers" aria-expanded="false" data-icon="layers"></button>
+        <div class="popup" id="layers" hidden></div>
+      </div>
+    </div>
+    <button id="openLog" data-icon="list">Event log</button>
+    <aside id="log" aria-label="Records">
+      <div id="logHead">
+        <h2 id="logTitle">Event log</h2><span id="logCount"></span>
+        <button id="showCase" title="Open local case" data-icon="folder" data-size="16">Case <span id="savedCount">0</span></button>
+        <button class="square" id="filter" aria-label="Filter events" aria-expanded="false" title="Filter events" data-icon="sliders"></button>
+        <button class="square" id="hideLog" title="Hide panel" aria-label="Hide panel" data-icon="panel"></button>
+      </div>
+      <div id="archiveTools" hidden>
+        <div class="archiveTabs"><button id="byPlace">Countries</button><button id="byCase">Incidents</button><button id="breakdownButton" aria-haspopup="dialog">Summary</button><button id="compareButton" aria-haspopup="dialog">Compare</button></div>
+        <div class="searchBox"><span data-icon="search" data-size="16"></span><input id="findArchive" type="search" aria-label="Search archive" autocomplete="off" placeholder="Find ID, country, title or actor"></div>
+        <div class="queryRow"><select id="year" aria-label="Coded start year"></select><button id="refine" data-icon="sliders" data-size="16"><span>Filters</span></button></div>
+        <div id="applied" hidden><button id="placeFilter" hidden></button><button id="summaryFilter" hidden></button><button id="resetSearch">Clear</button></div>
+        <button id="undoBucket" hidden data-icon="left" data-size="15">Back to previous summary</button>
+      </div>
+      <div id="filters" hidden>
+        <label><span data-icon="search" data-size="16"></span><input type="search" id="query" placeholder="Search cities or event types" aria-label="Search cities or event types"></label>
+        <div id="priorities"></div>
+      </div>
+      <div id="rows"></div>
+      <div id="logFoot"><button id="addEvent" data-icon="add">Map event</button></div>
+      <div id="detail" hidden></div>
+    </aside>
+  </main>
+  <footer>
+    <div id="timeline">
+      <div class="transport">
+        <button id="restart" data-icon="restart" aria-label="Go to start" title="Go to start"></button>
+        <button id="play" data-icon="play" data-size="21" aria-label="Play scenario" title="Play scenario (Space)"></button>
+        <div class="popover-wrap">
+          <button id="rate" data-menu="speeds" aria-label="Replay speed" aria-expanded="false"><span>60×</span><span data-icon="down" data-size="13"></span></button>
+          <div id="speeds" class="popup" hidden></div>
+        </div>
+      </div>
+      <div class="date"><b><span id="time">15:00:00</span> <small>UTC</small></b><span>18 Jun 2026</span></div>
+      <div id="track">
+        <div id="ticks"></div>
+        <div class="rail"><div id="played"></div></div>
+        <div id="handle"></div>
+        <input id="scrub" type="range" min="0" max="3600" value="3600" aria-label="Exercise time, UTC">
+        <div id="times"><span>14:00</span><span>14:10</span><span>14:20</span><span>14:30</span><span>14:40</span><span>14:50</span><span>15:00</span></div>
+      </div>
+    </div>
+    <div id="reportFoot" hidden></div>
+    <div id="archiveFoot" hidden><b>EuRepoC · May 2024</b><span>Reported receiver locations only. An incident may span countries. Attributions are claims and cannot establish geographic origin.</span><a href="https://doi.org/10.5281/zenodo.11108195" target="_blank" rel="noopener noreferrer">Dataset ↗</a><a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0 ↗</a></div>
+  </footer>
+  <section id="dossier" hidden aria-label="The Lazarus file"></section>
+  <section id="briefing" aria-label="Historical incident briefing" hidden>
+    <div class="briefTop">
+      <img src="./mark.svg" alt="Nightglass">
+      <div><b>Historical briefing</b><h2 id="briefTitle"></h2></div>
+      <button id="briefFull" aria-label="Full screen" class="square" data-icon="expand"></button>
+      <button id="leaveBrief" data-icon="close" data-size="16" title="Exit briefing (Esc)">Exit</button>
+    </div>
+    <article id="briefPanel" tabindex="0" aria-label="Reported incident and matching receivers"></article>
+    <div class="briefBottom">
+      <button id="briefPrev" aria-label="Previous incident" data-icon="left"></button>
+      <span id="briefCounter" aria-live="polite"></span>
+      <button id="briefNext" aria-label="Next incident" data-icon="right"></button>
+      <div id="briefMeter"><i></i></div>
+      <button id="briefInspect">Inspect record<span data-icon="right" data-size="16"></span></button>
+    </div>
+  </section>
+  <dialog id="reader"><div id="sourceText"></div></dialog>
+  <dialog id="compareDialog" aria-labelledby="compareHeading">
+    <div class="modal-title"><h2 id="compareHeading">Compare queries</h2><button type="button" data-dismiss class="square" aria-label="Close" data-icon="close"></button></div>
+    <div id="compareBody"></div>
+  </dialog>
+  <dialog id="receiverMatch" aria-labelledby="receiverHeading">
+    <div class="modal-title"><h2 id="receiverHeading">Why this incident matched</h2><button type="button" data-dismiss class="square" aria-label="Back to comparison" data-icon="close"></button></div>
+    <div id="matchedBody"></div>
+  </dialog>
+  <dialog id="querySummary" aria-labelledby="summaryHeading">
+    <div class="modal-title"><h2 id="summaryHeading">Query summary</h2><button type="button" data-dismiss class="square" aria-label="Close" data-icon="close"></button></div>
+    <div id="summaryBody"></div>
+  </dialog>
+  <dialog id="archiveFilters" aria-labelledby="filterHeading">
+    <form id="refineForm">
+      <div class="modal-title"><h2 id="filterHeading">Filter incidents</h2><button type="button" data-dismiss class="square" aria-label="Close" data-icon="close"></button></div>
+      <p id="filterRegion"></p>
+      <div class="criteria">
+        <label>Receiver country or territory<select id="country"></select></label>
+        <label>Target category<select id="category"></select></label>
+        <label class="wide">Incident type<select id="incidentType"></select></label>
+      </div>
+      <fieldset>
+        <legend>Earliest coded access or attempt</legend>
+        <select id="dateMode" aria-label="Date filter"></select>
+        <div id="rangeFields" hidden>
+          <div class="criteria"><label>From<input id="dateFrom" type="date"></label><label>Through<input id="dateTo" type="date"></label></div>
+          <label class="inlineCheck"><input id="includeUnknown" type="checkbox">Include unknown start dates</label>
+        </div>
+      </fieldset>
+      <div class="criteria">
+        <label>Attribution basis<select id="basis"></select></label>
+        <label>Claim type<select id="claimType"></select></label>
+      </div>
+      <p class="fine">Country and category must match one receiver. Both attribution fields must match the same claim ID. Claims can be disputed.</p>
+      <div class="queryActions"><button type="button" id="resetDraft">Reset filters</button><button class="primary" type="submit" id="applyQuery">Apply filters</button></div>
+      <div id="previewCount" role="status"></div>
+    </form>
+  </dialog>
+  <dialog id="workspace" aria-labelledby="caseHeading">
+    <div class="modal-title"><h2 id="caseHeading">Case workspace</h2><button id="presentCase" data-icon="present" data-size="16" disabled>Present case</button><button type="button" data-dismiss class="square" aria-label="Close" data-icon="close"></button></div>
+    <div class="caseBody">
+      <div class="caseSummary">
+        <p class="collection">EUREPOC · MAY 2024</p>
+        <label>Case title<input id="caseTitle" maxlength="150" autocomplete="off" placeholder="Untitled investigation"></label>
+        <label>Analyst assessment<textarea id="caseNote" rows="5" maxlength="20000" placeholder="What have you found? What remains uncertain?"></textarea></label>
+        <p class="fine">Use public information only. Notes are stored unencrypted in this browser for this local address. Both exports include notes, the current query summary and the queries saved with each record.</p>
+          <p id="pairStatus" class="fine"></p>
+          <p id="saveState" role="status"></p>
+      </div>
+      <section class="collected"><h3 id="collectionCount"></h3><div id="collectedRows"></div></section>
+    </div>
+    <div class="caseActions"><button id="emptyCase">Clear case</button><button id="exportJSON">Export JSON</button><button class="primary" id="exportHTML" data-icon="download" data-size="17">Export brief</button></div>
+    <p id="exportStatus" role="status"></p>
+  </dialog>
+  <dialog id="confirmDelete" aria-labelledby="confirmTitle">
+    <h2 id="confirmTitle">Remove record?</h2><p id="confirmMessage"></p>
+    <div class="queryActions"><button data-dismiss>Cancel</button><button id="confirmAction">Remove</button></div>
+  </dialog>
+  <dialog id="builder">
+    <form id="newEvent">
+      <div class="modal-title"><h2>Map a simulated event</h2><button aria-label="Close" type="button" data-dismiss class="square" data-icon="close"></button></div>
+      <p>Choose two illustrative city locations. This event stays in this tab until you reload or remove it.</p>
+      <label>From<select id="from" required></select></label>
+      <label>To<select id="to" required></select></label>
+      <div class="pair">
+        <label>Event type<select id="newType"></select></label>
+        <label>Priority<select id="newPriority"><option>High</option><option selected>Medium</option><option>Low</option></select></label>
+      </div>
+      <label>Scenario time on 18 Jun 2026, UTC <input type="time" required min="14:00:00" max="15:00:00" step="1" id="newTime"></label>
+      <p id="error" role="alert"></p>
+      <button class="primary" type="submit">Add to simulation</button>
+    </form>
+  </dialog>
+  <div id="loading" role="status"><img src="./mark.svg" alt=""><span>Loading local map…</span></div>
+  <noscript>Enable JavaScript to explore the local map.</noscript>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

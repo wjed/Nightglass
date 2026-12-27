@@ -1,0 +1,38 @@
+[
+  {
+    "name": "previous",
+    "width": 1440,
+    "height": 900,
+    "frames": 360,
+    "meanFps": 144,
+    "medianMs": 6.9,
+    "p95Ms": 7.1
+  },
+  {
+    "name": "previous",
+    "width": 390,
+    "height": 844,
+    "frames": 360,
+    "meanFps": 144,
+    "medianMs": 6.9,
+    "p95Ms": 7.1
+  },
+  {
+    "name": "orbit",
+    "width": 1440,
+    "height": 900,
+    "frames": 360,
+    "meanFps": 144,
+    "medianMs": 6.9,
+    "p95Ms": 7.1
+  },
+  {
+    "name": "orbit",
+    "width": 390,
+    "height": 844,
+    "frames": 360,
+    "meanFps": 144,
+    "medianMs": 6.9,
+    "p95Ms": 7.1
+  }
+]

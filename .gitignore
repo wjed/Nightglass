@@ -1,0 +1,15 @@
+.cache/
+__pycache__/
+*.pyc
+Nightglass-demo.zip
+node_modules/
+.env
+.env.*
+.DS_Store
+Thumbs.db
+previews/Original.png
+# Local case exports can contain analyst notes. Only curated examples belong in previews.
+nightglass-brief-*.html
+nightglass-brief-*.json
+nightglass-case-*.html
+nightglass-case-*.json

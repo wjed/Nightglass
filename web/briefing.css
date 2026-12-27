@@ -1,0 +1,89 @@
+#presentCase,#presentRecord{
+  color:#d2d6d9;border-radius:3px;font-size:13px;font-weight:500;gap:7px;
+  padding:8px 12px;border:1px solid #c3c8cd42;background:#b1b6bb12
+}
+#presentCase{margin-left:auto;margin-right:10px}
+#presentCase:disabled{display:none}
+#presentRecord{margin-top:8px;width:100%}
+#presentCase:hover,#presentRecord:hover{background:#32363a;color:white}
+body.presenting{--card:clamp(380px,32vw,540px);--header:76px;--bottom:72px}
+body.presenting>header,body.presenting>footer,body.presenting main:before,
+body.presenting #openLog,body.presenting #overview,body.presenting #log{display:none}
+body.presenting #viewport{
+ left:var(--pad);right:calc(var(--card) + var(--pad) * 2);top:calc(var(--header) + 4px);
+ bottom:calc(var(--bottom) + 8px)
+}
+body.presenting #maptools{bottom:calc(var(--bottom) + 12px);z-index:2}
+.briefTop,.briefBottom{
+ position:fixed;left:0;right:0;display:flex;gap:12px;align-items:center;padding:0 var(--pad);
+ background:#0c0d0ff5;backdrop-filter:blur(18px);z-index:3
+}
+.briefTop{top:0;height:var(--header);border-bottom:1px solid var(--line)}
+.briefTop>div{min-width:0;margin-right:auto}
+.briefTop img{width:36px}
+.briefTop b,.briefStamp,.briefByline{font-size:11px;text-transform:uppercase;font-weight:550;letter-spacing:1.35px}
+.briefTop b{color:var(--accent)}
+.briefTop h2{margin-top:2px;font-weight:500;text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
+#leaveBrief,.briefBottom button{border-radius:3px;height:36px;padding:0 13px;border:1px solid #c3c8cd38;white-space:nowrap}
+#briefPanel{
+ position:fixed;right:var(--pad);top:calc(var(--header) + var(--gap));bottom:calc(var(--bottom) + var(--gap));
+ width:var(--card);padding:clamp(18px,1.9vw,34px);border-radius:5px;border:1px solid #b1b6bb38;
+ background:linear-gradient(155deg,#17191bf7,#0c0d0ff5);box-shadow:0 20px 55px #0004;overflow:auto;
+ scrollbar-width:thin;scrollbar-color:#42474d transparent;overflow-wrap:anywhere
+}
+.briefStamp{display:flex;gap:12px;align-items:center;justify-content:space-between;color:var(--emphasis)}
+.briefStamp span{font:14px var(--mono);letter-spacing:0}
+.briefByline{margin-top:23px;color:#b1b6bb}
+#briefPanel h1{font-size:clamp(20px,1.55vw,28px);line-height:1.26;letter-spacing:-.55px;font-weight:550;margin:6px 0 10px;text-wrap:pretty}
+#briefPanel p,#briefPanel li{color:#c3c8cd;line-height:1.48;font-size:14px}
+#briefPanel .briefType{color:#c3c8cd}
+.briefDates{display:grid;grid-template-columns:1fr 1fr;margin:18px 0 8px;border-block:1px solid var(--line);padding:12px 0;color:#b1b6bb;font-size:12px}
+.briefDates b{display:block;color:#f6f7f8;font-size:16px;margin-top:3px;font-weight:500;font-variant-numeric:tabular-nums}
+#briefPanel .briefSub,#briefPanel .briefCredit{font-size:12px;color:#b1b6bb}
+#briefPanel h3{font-size:15px;margin:20px 0 10px;font-weight:550}
+.briefReceivers{display:grid;gap:12px}
+.briefReceiver button{padding:6px 9px;gap:7px;border-radius:3px;border:1px solid #d2d6d933;color:#e2e5e8;font-weight:550}
+.briefReceiver button[aria-pressed=true]{color:var(--emphasis);border-color:#d2d6d975;background:#b1b6bb15}
+#briefPanel .briefReceiver p{font-size:13px;margin-top:4px}
+#briefPanel .briefCaution,#briefPanel .noLocation{color:#d2d6d9;font-size:13px;padding:10px 12px;margin:16px 0;background:#c3c8cd0c;border-left:2px solid #c3c8cd99}
+.briefCaution b{color:#d2d6d9;display:block}
+#briefPanel details{border-top:1px solid var(--line);padding:12px 0;font-size:14px}
+#briefPanel summary{cursor:pointer;color:#d2d6d9}
+#briefPanel details p{font-size:13px;margin:10px 0}
+#briefPanel details h4{margin:12px 0 4px;font-weight:550}
+#briefPanel ol{padding-left:18px}
+#briefPanel code,#briefPanel li{font-size:12px}
+.briefNote p{white-space:pre-wrap}
+#briefPanel .briefCredit{margin-top:12px}
+.briefBottom{bottom:0;height:var(--bottom);border-top:1px solid var(--line)}
+.briefBottom button:disabled{opacity:.35;cursor:default}
+.briefBottom button:disabled:hover{background:none}
+#briefCounter{white-space:nowrap;font:14px var(--mono);color:#e2e5e8}
+#briefMeter{flex:1;height:3px;background:#32363a;border-radius:3px;margin:0 14px}
+#briefMeter i{display:block;height:100%;background:var(--accent);border-radius:3px}
+#briefInspect{background:#e2e5e8;color:#1d2023;font-weight:550}
+#briefInspect:hover{background:white}
+@media(max-width:1090px){body.presenting{--card:340px}}
+@media(max-width:800px){
+ body.presenting{--header:60px;--bottom:58px;--mapHeight:min(41dvh,92vw)}
+ body.presenting #viewport{left:0;right:0;top:var(--header);height:var(--mapHeight);bottom:auto}
+ body.presenting #maptools{display:none}
+ #briefPanel{top:calc(var(--header) + var(--mapHeight));left:12px;right:12px;width:auto;bottom:calc(var(--bottom) + 6px);padding:15px}
+ .briefTop,.briefBottom{gap:8px;padding:0 12px}
+ .briefTop img{width:26px}
+ .briefTop h2{font-size:15px}
+ .briefTop b{font-size:10px}
+ .briefByline{margin-top:12px}
+ #briefPanel h1{font-size:18px}
+ .briefBottom button,#leaveBrief{padding:0 7px;gap:5px;font-size:13px}
+ #briefCounter{font-size:12px}
+ #briefMeter{margin:0 3px}
+ #presentCase{font-size:12px;margin-right:4px;padding:7px}
+}
+@media(max-width:400px){#caseHeading{font-size:15px}#presentCase svg{display:none}}
+@media(max-height:520px){
+ body.presenting{--header:48px;--bottom:48px;--card:46vw}
+ body.presenting #viewport{height:auto;top:var(--header);left:3px;right:calc(var(--card) + 12px);bottom:var(--bottom)}
+ #briefPanel{left:auto;right:6px;top:calc(var(--header) + 4px);width:var(--card);bottom:calc(var(--bottom) + 4px)}
+ body.presenting #maptools{display:none}
+}
