@@ -1,5 +1,5 @@
 const shapes={
- handoff:'<path d="M3 5h7l3 4h8m-4-4 4 4-4 4M3 12h5l5 7h8M3 19h4"/>',
+ spark:'<path d="m10 4 2.2 6.7L19 13l-6.8 2.2L10 22l-2.3-6.8L1 13l6.7-2.3zM19 1v7m-3.5-3.5h7"/>',
  copy:'<rect x="8" y="8" width="12" height="13" rx="1.5"/><path d="M15 5V3H3v13h2"/>',
  present:'<path d="M3 4h18v13H3zM12 17v4m-4 0h8"/><path d="m10 8 5 2.5-5 2.5z"/>',
  folder:'<path d="M3 6a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/>',

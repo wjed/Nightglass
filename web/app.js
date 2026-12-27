@@ -379,10 +379,7 @@ async function init(){
   $('reportFoot').innerHTML='<b>2025 IC3 Annual Report</b><span>Top 20 countries outside the U.S. by complaint count. Reports may include duplicates and do not establish attack locations.</span>'+url(report.url,'View source (PDF)');
   bind();mode(false);
   if(archive)try{
-    dossier=createDossier(data,archive.index,globe,{
-      pause,closeMenus,options,
-      inspect(entry){mode(true,true);archive.restore({...entry.query},entry.id)}
-    });
+    dossier=createDossier(data,archive.index,globe,{pause,closeMenus,options});
     $('openFile').hidden=false;
     $('openFile').onclick=()=>dossier.open();
     if(location.hash!=='#explore')dossier.open();
@@ -407,15 +404,15 @@ init().catch(async error=>{
   $('bootText').textContent='Map unavailable. '+error.message;
   // The public brief remains readable even when graphics acceleration is disabled.
   try{
-    const [data,{buildIndex},{exhibits,buildReport},{caseHTML}]=await Promise.all([
+    const [data,{buildIndex},{caseRecord,buildReport},{caseHTML}]=await Promise.all([
       recordsFile,import('./query.js'),import('./case-file.js'),import('./case-report.js')
     ]);
     if(!data)return;
-    const entries=exhibits(data,buildIndex(data));
-    const brief=buildReport(data,entries,{ids:entries.map(e=>e.id),court:true,share:false},new Date().toISOString());
+    const record=caseRecord(data,buildIndex(data));
+    const brief=buildReport(record,{include:true,lead:'holds',share:false},new Date().toISOString());
     const button=$('readWithoutMap');
     button.hidden=false;
-    button.textContent='Read all three exhibits without 3D';
+    button.textContent='Read the Bangladesh Bank brief without 3D';
     button.onclick=()=>{
       const frame=document.createElement('iframe');
       frame.title='Nightglass public brief';

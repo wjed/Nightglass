@@ -15,7 +15,7 @@
     "frames": 360,
     "meanFps": 144,
     "medianMs": 6.9,
-    "p95Ms": 7
+    "p95Ms": 7.1
   },
   {
     "name": "orbit",
@@ -24,7 +24,7 @@
     "frames": 360,
     "meanFps": 144,
     "medianMs": 6.9,
-    "p95Ms": 7
+    "p95Ms": 7.1
   },
   {
     "name": "orbit",
@@ -33,6 +33,6 @@
     "frames": 360,
     "meanFps": 144,
     "medianMs": 6.9,
-    "p95Ms": 7
+    "p95Ms": 7.1
   }
 ]

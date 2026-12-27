@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#090a0b">
   <meta name="referrer" content="no-referrer">
-  <meta name="description" content="Investigate the public record behind Sony Pictures, Bangladesh Bank and WannaCry in a historical 3D incident atlas.">
+  <meta name="description" content="Reconstruct the Bangladesh Bank heist from public records and test a proposed OpenAI workflow for federal investigators.">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <link rel="icon" href="./mark.svg">
   <link rel="stylesheet" href="./style.css">
@@ -13,8 +13,7 @@
   <link rel="stylesheet" href="./investigate.css">
   <link rel="stylesheet" href="./briefing.css">
   <link rel="stylesheet" href="./dossier.css">
-  <link rel="stylesheet" href="./handoff.css">
-  <title>Nightglass · Public incident atlas</title>
+  <title>Nightglass · The Bangladesh Bank case</title>
 </head>
 <body>
   <div id="viewport"></div>
@@ -29,7 +28,7 @@
       <button id="ic3Tab" aria-pressed="false" data-icon="reports">Public reports</button>
     </nav>
     <div class="actions">
-      <button id="openFile" data-icon="folder" title="The Lazarus file" hidden>Case study</button>
+      <button id="openFile" data-icon="folder" title="Bangladesh Bank" hidden>Case study</button>
       <button id="sources" title="Data sources and limitations" aria-label="Data sources and limitations" data-icon="database"><span>Sources</span></button>
       <button id="fullscreen" class="square" title="Full screen (F)" aria-label="Full screen" data-icon="expand" data-size="20"></button>
     </div>
@@ -112,7 +111,7 @@
     <div id="reportFoot" hidden></div>
     <div id="archiveFoot" hidden><b>EuRepoC · May 2024</b><span>Reported receiver locations only. An incident may span countries. Attributions are claims and cannot establish geographic origin.</span><a href="https://doi.org/10.5281/zenodo.11108195" target="_blank" rel="noopener noreferrer">Dataset ↗</a><a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0 ↗</a></div>
   </footer>
-  <section id="dossier" hidden aria-label="The Lazarus file"></section>
+  <section id="dossier" hidden aria-label="Bangladesh Bank investigation"></section>
   <section id="briefing" aria-label="Historical incident briefing" hidden>
     <div class="briefTop">
       <img src="./mark.svg" alt="Nightglass">
@@ -130,7 +129,6 @@
     </div>
   </section>
   <dialog id="reader"><div id="sourceText"></div></dialog>
-  <dialog id="handoff" aria-labelledby="taskTitle"></dialog>
   <dialog id="compareDialog" aria-labelledby="compareHeading">
     <div class="modal-title"><h2 id="compareHeading">Compare queries</h2><button type="button" data-dismiss class="square" aria-label="Close" data-icon="close"></button></div>
     <div id="compareBody"></div>

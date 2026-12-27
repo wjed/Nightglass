@@ -1,14 +1,46 @@
 # Nightglass
 
-**A 3D workspace for investigating publicly reported cyber incidents.** Start on the globe, trace a claim to its source and present a brief that preserves the evidence behind it.
+**[Open the Bangladesh Bank investigation](https://wjed.github.io/Nightglass/)** · [Print-ready brief](https://wjed.github.io/Nightglass/previews/Bangladesh.html) · [Structured example](previews/Bangladesh.json) · [Run locally](#launch-and-restart)
 
-![Nightglass globe showing three selected receivers in the Lazarus case study](previews/Nightglass.png)
+Prosecutors alleged a $951 million attempted theft. A supervisor needs a loss figure. What can an analyst support with the records in front of them? [Federal indictment, Act 6](https://www.justice.gov/d9/press-releases/attachments/2021/02/17/dprk_hacking_-_indictment_0_0.pdf#page=17).
 
-[Evidence review](previews/Evidence.png) · [Test the link](previews/Link.png) · [AI handoff](previews/Handoff.png) · [Presentation](previews/Judgment.png) · [Phone](previews/Phone.png) · [Sample brief](previews/Report.png) · [HTML](previews/Lazarus.html) · [JSON](previews/Lazarus.json)
+[![Nightglass showing the Bangladesh Bank investigation on a color Earth](previews/Nightglass.png)](https://wjed.github.io/Nightglass/)
 
-**What connects Sony Pictures, Bangladesh Bank and WannaCry?** Start with the public impact reports. Then bring in the federal indictment and watch the assessment change. Every exhibit links to the corresponding allegation and a historical archive record.
+Nightglass is an independent prototype for an FBI analyst workflow. One case connects a 3D globe, source passages and a supervisor brief. The OpenAI features are **proposed integrations**. The examples are prepared locally, the arithmetic runs in the browser and the analyst controls which evidence supports the brief. No model receives data and no request is sent to an agency or bank.
 
-Nightglass runs locally. The guided file and the 2,889-record archive use public historical material. The simulation and FBI IC3 complaint totals have separate views. There is no live feed or agency affiliation.
+## Walk through the case
+
+1. **Intake.** Select the country marker to inspect the filing. **Sources** opens six public documents and their limitations. The globe locates institutions at country level. It shows no attacker locations or transmission paths.
+2. **[Payments](previews/Evidence.png).** Select each figure. The New York Fed held the account. The indictment describes roughly $81M in transfers to the Philippines and $20M to Sri Lanka. Adding the attempted amount to these transfers would double count.
+3. **[Review](previews/Review.png).** Pause on [Indictment only](previews/Link.png). The loss is unknown. Select **Check the FBI affidavit**. The agent describes a $20M payment stopped before the beneficiary received it and an initial loss of about $81M. Remove the affidavit and the estimate disappears from the brief. The final balance after recoveries remains unknown in these records. [Affidavit, ¶144](https://www.justice.gov/opa/press-release/file/1092091/dl#page=60) · [Joint recovery statement](https://www.newyorkfed.org/newsevents/statements/2019/0201-2019).
+4. **[Leads](previews/Leads.png).** Choose between checking the timing of account holds and reconciling recoveries. The timing issue comes from a civil allegation recounted in a [New York appellate opinion](https://www.nycourts.gov/reporter/3dseries/2024/2024_01112.htm). It remains unresolved here. The proposed follow-up changes with your choice.
+5. **[Brief](previews/Judgment.png).** Inspect the judgment and citations. **Save brief** exports printable HTML. **JSON** preserves the source selection, query, receiver IDs, calculations, uncertainty and lead. **Replay** returns to intake with the affidavit excluded. It keeps your local note and disables its inclusion in the brief.
+
+Use **F** for full screen. Left and right arrows move through the case, or rotate Earth when the globe has focus. **Esc** closes an open panel or returns to intake. [Laptop](previews/BriefSlide.png) · [Phone](previews/Phone.png) · [Mobile review](previews/PhoneReview.png) · [Export preview](previews/Report.png)
+
+## Where OpenAI could help
+
+Expand **How this would work** at any stage to see the proposed instruction, example fields and analyst check. Change the payment, evidence or lead to change the example. [Local implementation](web/workflow.js).
+
+| Stage | Proposed integration | Human or application check |
+|---|---|---|
+| Intake | [File search](https://developers.openai.com/api/docs/guides/tools-file-search/) retrieves the relevant filing. | Confirm the account owner and page. |
+| Payments | [Structured Outputs](https://developers.openai.com/api/docs/guides/structured-outputs/) separates amounts by status. | Check each amount against the filing. Code sums transferred amounts only. |
+| Review | [GPT-6.3 Astra](https://openai.com/index/introducing-gpt-6-3-astra/) challenges a proposed loss figure against the available passages. | Require a source for each conclusion. Remove any estimate that loses its support. |
+| Leads | [Function calling](https://developers.openai.com/api/docs/guides/function-calling/) prepares a draft records request. | A human decides whether to pursue it. No sending function is available. |
+| Brief | The [Responses API](https://developers.openai.com/api/docs/guides/text/) drafts from reviewed findings. | Review the citations and unknowns before releasing anything. |
+
+A pilot could measure citation accuracy, payment status errors, unsupported conclusions after evidence removal and time to a reviewed brief against a manual baseline. This demo makes no claim about operational performance, agency approval or product availability in a particular environment.
+
+**Public demonstration material only.** The evidence selection, lead and note persist unencrypted in browser storage on this origin. Other pages on the same origin can access it. Notes are excluded from exports unless you opt in under **Leads**. Reload resets that permission. There is no authentication, audit trail or case isolation.
+
+## Reading the evidence
+
+The [New York Fed statement](https://www.newyorkfed.org/newsevents/statements/2016/0311-2016) distinguishes message authentication from a compromise of its systems. The [DOJ announcement](https://www.justice.gov/archives/opa/pr/three-north-korean-military-hackers-indicted-wide-ranging-scheme-commit-cyberattacks-and) describes FBI participation and the broader prosecution. The filings are related and cannot be counted as independent confirmations. Charges are allegations. Defendants are presumed innocent unless proven guilty.
+
+This is a retrospective selection through February 2024, with a May 2024 incident archive. The documents were published at different times. [Editorial summaries and locators](web/case-file.js) were checked on 27 December 2026 UTC. The link to EuRepoC #842 is an editorial match by organization, date and context. Its two Bangladesh receiver rows represent one incident. This reconstruction makes no claim about what investigators knew in 2016.
+
+The [archive guide](ARCHIVE.md) covers the wider historical dataset, query comparisons, local case workspace, fictional exercise and separate IC3 complaint view. None supplies evidence for the bank brief except the selected #842 archive fields.
 
 ## Launch and restart
 
@@ -24,86 +56,7 @@ python serve.py
 
 Use `python3` if your system uses that name. Keep the console open. The server binds only to [127.0.0.1](http://127.0.0.1:8765/) and prints an alternate address if port 8765 is occupied. Press **Ctrl+C** in its console to stop, then run the launcher again to restart. **Ctrl+Shift+R** reloads an open tab after changes and clears temporary events.
 
-**Static hosting.** The repository root opens `./web/` and preserves query parameters and the `#explore` shortcut. For GitHub Pages, the [branch publishing source](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site) is `main` and `/ (root)`. Other static hosts can serve `web/` directly. No build command is needed. For a presentation, open the site ahead of time so the roughly 27 MB of map assets and data can load. Keep the local launcher or [standalone brief](previews/Lazarus.html) available as a backup. If WebGL is unavailable, the app offers the full three-exhibit public brief without saved notes.
-
-## Present the Lazarus file in 90 seconds
-
-Open the [case study](http://127.0.0.1:8765/) and press **F**. All three incidents and the prosecution records are selected on first use.
-
-1. **Globe, 15 seconds.** Ask what a film studio, a central bank and England’s health service have in common. Select the Sony marker. Each point represents one selected receiver country. Its position is approximate.
-2. **Investigate, 30 seconds.** Contrast the FBI’s damage report with the first alleged act. Expand **Archive evidence** to show Sony’s contested attribution. Advance to the bank. Separate attempted transfers from amounts sent and outstanding losses. Show why adding 6,912 NHS cancellations to an estimate of over 19,000 would double-count.
-3. **Test the link, 20 seconds.** Switch to **Impacts only**. The common prosecution drops out of the assessment. Restore **With court records**. The documents support joint review but cannot establish guilt. **Note & scope** lets you adjust the selection and add a local assessment.
-4. **Present brief, 25 seconds.** Use left and right arrows to move from the judgment through the evidence to the recommendation. **Esc** returns to review. Choose **HTML** for a standalone printable brief or **JSON** for the selected IDs, frozen queries, original receiver row IDs, sources and methodology. Open HTML locally and print from the browser.
-
-| Review the evidence | Present the assessment |
-|---|---|
-| ![Sony impact report and alleged act](previews/Evidence.png) | ![Opening judgment with all exhibits selected](previews/Judgment.png) |
-
-The scope and note autosave unencrypted for the current browser and port, independently of the archive case. Notes require an explicit checkbox to appear in the presentation or exports. Reload resets that checkbox. Review selections under **Test the link** before a repeat presentation. Explorer’s **Case study** button returns to the guided file. The prewritten assessments change with source scope and record count. They are editorial examples. No model or agency system is connected.
-
-## Optional OpenAI walkthrough
-
-![Bangladesh Bank exhibit from the guided case](previews/Horizon.png)
-
-1. Open **Bangladesh Bank → AI handoff → Astra**. Ask the audience whether it can state a final loss. Preview the task. It asks [GPT-6.3 Astra](https://openai.com/index/introducing-gpt-6-3-astra/) to challenge the wording, identify unsupported inferences and cite each correction. The bank statement and the amounts alleged in court support different claims.
-2. Close the handoff. Choose **Test the link → Impacts only**, then reopen **AI handoff**. The task drops the indictment and both DOJ announcements. Restore court records for the joint brief. The three cited pages count as one publication. The publication count does not measure independent confirmations.
-3. Choose **Dots** to preview a read-only follow-up for an eligible team. It asks for dated changes to the cited publications, inaccessible links and consequences for the judgment. [OpenAI’s Dots security guide](https://learn.chatgpt.com/docs/enterprise/dots-security) says Dots are unavailable in FedRAMP workspaces. Keep that review manual there.
-
-**Copy task** writes the displayed text to the clipboard on request. The selected brief supplies the public evidence. Choosing a focus changes the question while retaining the other selected exhibits. Analyst notes are always excluded, including notes opted into local exports. The app sends nothing to a model, schedules no work and makes no claim of agency authorization. Use only public demonstration material. Sites on the same browser origin can share unencrypted browser storage.
-
-## Public record behind the walkthrough
-
-The [2018 DOJ announcement](https://www.justice.gov/archives/opa/pr/north-korean-regime-backed-programmer-charged-conspiracy-conduct-multiple-cyber-attacks-and) links these events in an alleged conspiracy. The [2021 expansion](https://www.justice.gov/archives/opa/pr/three-north-korean-military-hackers-indicted-wide-ranging-scheme-commit-cyberattacks-and) credits FBI Los Angeles with leading the investigation. The federal indictment in C.D. Cal. 2:20-cr-00614-DMG was filed on 8 December 2020 and unsealed on 17 February 2021. These materials belong to one prosecution. Charges remain allegations in this review. No conclusion is drawn about later proceedings or physical origins.
-
-| Selected archive record | Impact source | Alleged act in the indictment |
-|---|---|---|
-| #644 · US · Sony Pictures | [FBI update, 19 Dec 2014](https://www.fbi.gov/news/press-releases/press-releases/update-on-sony-investigation) | [Act 1, p. 16](https://www.justice.gov/d9/press-releases/attachments/2021/02/17/dprk_hacking_-_indictment_0_0.pdf#page=16) |
-| #842 · BD · Bangladesh Bank | [Both banks, 1 Feb 2019](https://www.newyorkfed.org/newsevents/statements/2019/0201-2019) | [Act 6, p. 17](https://www.justice.gov/d9/press-releases/attachments/2021/02/17/dprk_hacking_-_indictment_0_0.pdf#page=17) |
-| #1016 · GB · WannaCry | [UK National Audit Office, 27 Oct 2017](https://www.nao.org.uk/reports/investigation-wannacry-cyber-attack-and-the-nhs/) | [Act 13, p. 18](https://www.justice.gov/d9/press-releases/attachments/2021/02/17/dprk_hacking_-_indictment_0_0.pdf#page=18) |
-
-Publications were reviewed on 27 December 2026 UTC. Nightglass includes editorial summaries and links. The [manual selection](web/case-file.js) matches events by organization, date range and context. The bank has two selected source rows. The UK has four, including two critical infrastructure rows. Each record still counts once. The UK selection illustrates the England audit and leaves nine other coded countries outside the view. Nothing pairs a specific hospital with a category row.
-
-The workflow draws on an [FBI Law Enforcement Bulletin article on the intelligence cycle](https://leb.fbi.gov/articles/featured-articles/intelligence-led-policing-for-law-enforcement-managers) and the [DOJ Inspector General’s 2014 description of Sentinel](https://oig.justice.gov/archives/reports/2014/a1431.pdf#page=2). These public sources informed the investigation question, evidence review and reporting steps. The interface is original. It uses no leaks, internal software, credentials or sensitive material.
-
-## Explore another case
-
-Choose **Explorer** or open [the dataset explorer](http://127.0.0.1:8765/#explore) directly in a new tab. [Orbit](previews/Global.png) · [Historical receivers](previews/Archive.png) · [Case briefing](previews/Briefing.png) · [Workspace](previews/Case.png) · [Example HTML](previews/Example.html) · [Example JSON](previews/Example.json) · [Public reports](previews/Reports.png)
-
-1. In **Incident archive → Incidents**, search for **#3158**. Select **Present incident**. Switch between Canada and the United States to show how the receiver category changes. Expand **Query and receiver evidence** to check the original receiver row IDs. Both dates stay unknown.
-2. Exit, add the record to a case and search for **#2757**. Add that record too. Choose **Case → Present case** to walk through the two records in collection order. The second illustrates contested attribution. The presentation uses the filters saved with each record.
-3. Use the arrow buttons or left and right keys to change records. With the globe focused, arrows instead rotate it. Use **F** for full screen, **Inspect record** to open the underlying archive query, or **Exit** to return. Analyst notes start collapsed. The case title, reported titles and matching receivers appear immediately.
-
-Use public material only. This local prototype has no agency endorsement, authentication, access controls or audit trail. It is unsuitable for sensitive casework.
-
-## Investigate and brief
-
-1. Open **Incident archive → Incidents**. Search by ID, title, actor, or country. Exact country names and two-letter codes constrain receiver rows. Open **Filters** to combine geography, category, type, coded start dates, attribution basis and claim type.
-2. Try **#3158**, **Canada**, **Critical infrastructure** and **Start unknown**. The U.S. receiver in that incident has a different category. Only the Canadian point qualifies. Dates are earliest and latest coded access or attempt, distinct from reporting dates. Range bounds are inclusive. Unknown starts can be included or viewed separately.
-3. Open [Summary](previews/Summary.png). Each bar uses all distinct matching IDs as its denominator, including unmapped IDs. Click a count to narrow the results and map, or go back to the previous summary. Each ID has one coded start year or **Unknown**. An ID counts once per category on matching receiver rows. Countries and categories overlap. Never add their counts. The category code **Unknown** stays separate from **Unavailable** (blank or “Not available”).
-4. Open a result and expand [Source references](previews/References.png). Choose **Add to case**. Add a note, clear the query and inspect **#2757** for a contested claim. In **Case**, restore a saved query or click a saved title to reopen the incident.
-5. **Export brief** creates printable HTML. **Export JSON** includes exact query fields and sorted matching IDs. Both preserve the current and collected queries, summaries, counting rules, notes, receiver pairs and source references. Identical queries share a summary. The examples use demonstration notes. Cases exclude simulation and IC3.
-
-One case autosaves unencrypted in browser storage for this address and port. Use one tab and public material only. Switching browsers or ports can hide the case. Clearing browser data removes it. Export before changing computers. There is no import, cross-tab synchronization or access control.
-
-## Compare two archive queries
-
-Open **Incident archive → Compare → Freeze A**. Return to the filters, change the query and freeze B. Each slot saves the query, distinct IDs and local freeze time with the case. Reload checks both snapshots against the dataset version, file hashes and matching IDs. Replacing a slot requires a second click. Clearing the case clears both slots.
-
-Select **A**, **B**, **Shared**, **A only** or **B only** to browse IDs. **View A** and **View B** open the record on the globe under the full original query for that side. For example, [#3158](previews/Comparison.png) matches Canada's critical infrastructure and the U.S. state institutions category on different rows. Overlap measures shared incident IDs. It does not imply shared receiver rows, attack rates, causal change, live telemetry or geographic origin.
-
-Choose [Why both?](previews/WhyBoth.png) on a shared ID to see the matching country and category rows independently for A and B. Each row retains its original Receiver Dataset CSV `id`. Repeats stay visible and never inflate incident counts. Without a receiver constraint, all receiver rows for that incident appear. Free text restricts rows only when the match depends on the receiver label. Exact country names and codes always restrict rows.
-
-With both slots frozen, **Case & export** works even with no records collected. The [HTML brief](previews/Comparison.html) shows both queries, counts and expandable receiver rows. The [JSON brief](previews/Comparison.json) includes both complete ID sets, their partitions and `comparison.matchedReceivers` for every shared ID. Only collected incidents include full records.
-
-## Present
-
-Press **F** for full screen. Drag to rotate, scroll to zoom, or select a region under **Global view**. Click a point or list entry to inspect it. **Escape** returns to the list. **Sources** shows citations, UTC retrieval times and file hashes.
-
-The lower-left **Map layers** button switches between **Orbit**, **Night** and **Atlas**. The camera-relative sunlight, cloud field and shadows are illustrative. Atlas removes the clouds and reduces city light intensity for boundary reading. The desktop world locator moves the camera without changing the selected region or filters. Its crosshair shows the view center. Country shapes are selectable only when represented in the current results. Fill indicates focus, regardless of incident or complaint count. Near coasts and small territories use the marker or country list.
-
-- **Event map** contains 42 fictional events on 18 June 2026. Press Play to replay the hour. Line patterns identify the four exercise categories. Animated highlights show invented direction. Choose **Map event** to add an example for this tab.
-- **Incident archive** maps reported receivers only. [Codebook 1.2, p. 2](https://eurepoc.eu/wp-content/uploads/2023/07/EuRepoC_Codebook_1_2.pdf) informs the date definitions and receiver pairing. Country and category must match one receiver row. Claim filters must match one attribution ID.
-- **Public reports** shows 50,422 complaints in the 20 listed countries outside the U.S. in 2025. Complaints may include fraud and duplicates. They cannot establish incident counts or attacker locations.
+**Static hosting.** The repository root opens `./web/` and preserves query parameters and the `#explore` shortcut. For GitHub Pages, the [branch publishing source](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site) is `main` and `/ (root)`. Other static hosts can serve `web/` directly. No build command is needed. For a presentation, open the site ahead of time so the roughly 27 MB of map assets and data can load. Keep the local launcher or [standalone brief](previews/Bangladesh.html) available as a backup. If WebGL is unavailable, the app offers a sample brief with the affidavit included and no saved notes.
 
 ## Historical source and counting
 
@@ -131,8 +84,6 @@ With the server running, execute these commands from the project folder.
 ```powershell
 node tests/dossier.mjs
 node tests/dossier.cjs
-node tests/handoff.mjs
-node tests/handoff.cjs
 node tests/pages.cjs
 node tests/geometry.mjs
 node tests/query.mjs
@@ -149,9 +100,9 @@ node tests/briefing.cjs
 node tests/archive.cjs
 ```
 
-Browser checks use existing Chrome and Puppeteer Core. Override `CHROME_PATH`, `PUPPETEER_CORE` or `NIGHTGLASS_URL` if needed. Use a bare origin without a trailing slash. The dossier tests cover 28 combinations of incident selection, source scope and note visibility, seven viewport sizes, globe selection, archive handoff, source locators, reload, exports and unexpected external requests.
+Browser checks use existing Chrome and Puppeteer Core. Override `CHROME_PATH`, `PUPPETEER_CORE` or `NIGHTGLASS_URL` if needed. Use a bare origin without a trailing slash. The dossier tests exercise both receiver IDs, eight brief combinations, 120 workflow examples, globe selection, evidence withdrawal, switching leads, note visibility, replay, reload and HTML and JSON exports. They check all five stages at 12 viewport sizes in Chrome and reject unexpected external requests.
 
-The handoff tests cover 76 combinations of scope, question and workflow, plus browser checks for oblique marker picking, note exclusion, clipboard success and refusal with a test double, reload and eight viewport sizes. The Pages test serves only the launcher and app locally under `/Nightglass/`. It checks raw and HTTP-decoded gzip assets, touch emulation, reduced motion, unavailable graphics and a missing archive. It does not contact a hosting provider.
+The Pages test serves only the launcher and app locally under `/Nightglass/`. It checks raw and HTTP-decoded gzip assets, touch emulation, reduced motion, unavailable graphics and a missing archive. It does not contact a hosting provider.
 
 Optional offline checks require the original CSVs and Zenodo metadata in `.cache`. Run `python tests/summary-source.py` to compare counts and drill-down IDs against 14 CSV queries. Run `python tests/compare-source.py "$HOME\Downloads\eurepoc_global_database_1.2.json"` to check the two serializations and app extract. The second check reads a separately supplied JSON file. Neither test fetches data. The app needs neither file set at runtime.
 
@@ -159,6 +110,6 @@ Optional offline checks require the original CSVs and Zenodo metadata in `.cache
 
 [Simulation](previews/Global.png) · [Regional detail](previews/Asia.png) · [Phone briefing](previews/BriefingPhone.png) · [Performance results](previews/Performance.json)
 
-The WebGL renderer uses a ray–sphere intersection, a raised cloud shell, hillshade, several scales of night-light glow and an atmospheric rim. Oblique exhibit views use the same camera basis for the surface, labels and picking. Relief is visual shading. The underlying sphere has no elevation displacement. Country picking uses an 8,192 × 4,096 lookup derived from the same Natural Earth file as the map. It can differ slightly from drawn boundaries. Small touch screens use a 4,096-pixel texture width cap to reduce graphics memory. The packaged fields require no rebuild. The optional offline generator `python tools/planet_fields.py` uses the cached GeoJSON, NumPy, SciPy and Pillow. [Field hashes](web/data/fields.json) refer to decompressed data.
+The WebGL renderer uses a ray–sphere intersection, a raised cloud shell, hillshade, several scales of night-light glow and an atmospheric rim. Oblique case views use the same camera basis for the surface, labels and picking. Relief is visual shading. The underlying sphere has no elevation displacement. Country picking uses an 8,192 × 4,096 lookup derived from the same Natural Earth file as the map. It can differ slightly from drawn boundaries. Small touch screens use a 4,096-pixel texture width cap to reduce graphics memory. The packaged fields require no rebuild. The optional offline generator `python tools/planet_fields.py` uses the cached GeoJSON, NumPy, SciPy and Pillow. [Field hashes](web/data/fields.json) refer to decompressed data.
 
 Run `node tests/performance.cjs` for a local comparison. It substitutes the previous fragment shader in memory, keeping the current camera, overlays and data constant. Each run samples browser animation callbacks for 2.5 seconds per viewport during auto-rotation in headless Chrome. These samples measure browser frame intervals. They do not measure GPU execution time, physical device frame delivery or sustained performance.

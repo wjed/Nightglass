@@ -43,22 +43,22 @@ void main(){
     float r=length(q);
     float grain=rand(pixel)-.5;
     // A fixed, camera-relative studio light. It never represents the time of an incident.
-    vec3 sun=normalize(vec3(.69,.73,-.20));
+    vec3 sun=normalize(vec3(.73,.69,.035));
     float axis=dot(q/max(r,.0001),normalize(sun.xy));
     float day=style==0?1.:0.;
     float atlasMode=style==2?1.:0.;
     float light=.18+.82*smoothstep(-.6,1.,axis);
     float dawn=day*exp(36.*(axis-1.));
     float edge=max(r-1.,0.);
-    vec3 air=mix(vec3(.235,.253,.27),vec3(.81,.85,.9),light);
-    air=mix(air,vec3(1.),dawn*.7);
+    vec3 air=mix(vec3(.04,.15,.37),vec3(.27,.63,1.),light);
+    air=mix(air,vec3(.95,.96,1.),dawn*.66);
     vec3 color;
     if(r>1.){
         float sky=stars(pixel,12.,.07)*.25+stars(pixel,30.,.13)*.50;
         color=vec3(.017,.019,.022)+vec3(.028,.031,.035)*exp(-3.*edge);
         color+=vec3(.92,.97,1.)*sky;
-        color+=vec3(.116,.134,.16)*exp(-edge*10.)*light*.72;
-        color+=vec3(.28,.31,.34)*exp(-edge*62.)*light*.64;
+        color+=vec3(.047,.11,.25)*exp(-edge*10.)*light*.76;
+        color+=vec3(.105,.305,.54)*exp(-edge*62.)*light*.78;
         color+=air*exp(-edge*263.)*(.36+.60*light);
         color+=dawn*(.4*exp(-edge*28.)+.166*exp(-edge*6.));
         color+=.011*grain;
@@ -81,25 +81,30 @@ void main(){
         float shelf=textureLod(earth,uv,5.).r*(1.-land);
         float coast=textureLod(earth,uv,3.).r*(1.-land);
         float shade=clamp(.66+.35*dot(n,vec3(-.45,.75,.35)),.18,1.);
-        vec3 sea=vec3(.022,.027,.034)+vec3(.043,.049,.056)*shade;
-        vec3 ground=(vec3(.117,.128,.143)+vec3(.23,.24,.25)*terrain)*(.43+.66*shade);
-        // Schematic sunlit colors over the original hillshade. No land-cover inference.
-        vec3 dayGround=mix(vec3(.302,.318,.33),vec3(.556,.568,.578),terrain);
-        dayGround=mix(dayGround,vec3(.78,.8,.815),smoothstep(.91,.996,abs(p.y))*.65);
-        vec3 dayOcean=vec3(.075,.084,.097)+vec3(.097,.11,.132)*max(solar,0.);
+        vec3 sea=vec3(.009,.021,.056)+vec3(.012,.036,.086)*shade;
+        vec3 ground=(vec3(.047,.085,.143)+vec3(.22,.24,.27)*terrain)*(.43+.66*shade);
+        // Art-directed dry and temperate tones on the bundled relief. This
+        // is illustrative shading, not a vegetation or weather measurement.
+        float band=abs(p.y)+.045*sin(17.*p.x+3.*p.z)+.07*(terrain-.32);
+        float dry=smoothstep(.19,.41,band)*(1.-smoothstep(.47,.7,band));
+        dry*=1.-smoothstep(.56,.88,p.x)*.73;
+        vec3 soil=mix(vec3(.145,.30,.215),vec3(.645,.47,.302),dry);
+        vec3 dayGround=mix(soil,vec3(.74,.68,.58),terrain*.58);
+        dayGround=mix(dayGround,vec3(.85,.91,.96),smoothstep(.91,.996,abs(p.y))*.92);
+        vec3 dayOcean=vec3(.012,.103,.246)+vec3(.012,.15,.224)*max(solar,0.);
         float spec=max(0.,dot(n,normalize(sun+vec3(0.,0.,1.))));
         dayOcean+=vec3(.91,.95,1.)*(.25*pow(spec,19.)+.52*pow(spec,148.));
         sea=mix(sea,dayOcean,lit);
         ground=mix(ground,dayGround*(.69+.55*max(solar,0.)),lit);
         sea=mix(sea,vec3(.056,.063,.069),atlasMode);
         ground=mix(ground,vec3(.222,.239,.255)+vec3(.08,.085,.09)*terrain,atlasMode);
-        ground*=1.+slope*(1.23+lit*.25-atlasMode*.84);
+        ground*=1.+slope*(1.06+lit*.16-atlasMode*.68);
         color=mix(sea,ground,land);
-        color+=(vec3(.038,.046,.054)*shelf+vec3(.11,.12,.13)*coast)*(.64+.45*lit);
+        color+=(vec3(.008,.13,.145)*shelf+vec3(.06,.19,.21)*coast)*(.35+.72*lit);
         // A broad, low-intensity city halo with the high resolution light cores on top.
         float bloom=max(textureLod(night,uv,3.9).r-.075,0.);
         float bloom2=max(textureLod(night,uv,5.8).r-.096,0.);
-        vec3 lamps=vec3(1.,.996,.975)*pow(city,.95)*1.42+vec3(.45,.46,.47)*bloom+vec3(.218,.222,.23)*bloom2;
+        vec3 lamps=vec3(1.,.72,.335)*pow(city,.95)*1.55+vec3(.61,.314,.088)*bloom+vec3(.28,.121,.018)*bloom2;
         color+=lamps*options.y*(.4+.6*smoothstep(.0,.26,n.z))*(1.-.83*lit)*(1.-.81*atlasMode);
         // Intersect a second, higher shell. Project a displaced, soft shadow on the surface.
         if(cloudAmount>.0 && style!=2){
@@ -118,7 +123,7 @@ void main(){
             float alpha=cloudAmount*cloud*(.29+.48*day*twilight);
             color=mix(color,white,alpha);
         }
-        color+=vec3(.32,.33,.335)*atlas.g*options.x*(.61+.51*atlasMode);
+        color+=vec3(.38,.42,.47)*atlas.g*options.x*(.38+.64*atlasMode);
         if(selected>.0){
             float id=floor(textureLod(regions,uv,0.).r*255.+.5);
             if(abs(id-selected)<.25){
@@ -136,8 +141,8 @@ void main(){
         color+=vec3(.11,.115,.12)*options.z*(1.-smoothstep(.0,.72,min(g.x,g.y)));
         // Tangent haze and the high-altitude forward scattering lobe.
         float rim=1.-n.z;
-        color+=vec3(.059,.075,.095)*pow(rim,1.9)*(.38+light);
-        color+=vec3(.126,.14,.171)*pow(rim,5.8)*(.32+light);
+        color+=vec3(.028,.11,.25)*pow(rim,1.9)*(.38+light);
+        color+=vec3(.106,.24,.41)*pow(rim,5.8)*(.32+light);
         color+=air*pow(rim,18.)*(.28+.74*light);
         color+=dawn*vec3(.84,.87,.92)*pow(rim,4.)*.78;
         color+=grain*(.01+land*.016);

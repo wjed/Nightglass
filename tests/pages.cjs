@@ -25,21 +25,23 @@ server.listen(0,'127.0.0.1',async()=>{
     const {session}=require('./browser.cjs');
     await session(async({page,wait,shot})=>{
       assert.equal(page.url(),origin+'/web/?showcase=1#case');
-      assert.equal(await page.$$eval('.fileRow',es=>es.length),3);
+      assert.equal(await page.$$eval('.sourceRow',es=>es.length),3);
       assert.equal(await page.$eval('#bootProgress',el=>el.value),7);
-      await page.click('[data-do="explore"]');await page.click('#archiveTab');
-      assert.equal(await page.$eval('#metric',e=>e.innerText),'2,889');
+      await page.click('[data-do="next"]');
+      assert.match(await page.$eval('#fileBody',e=>e.innerText),/\$101M/);
       await page.goto(origin+'/#explore',{waitUntil:'domcontentloaded'});
       await page.waitForSelector('#loading[hidden]');
       assert.equal(page.url(),origin+'/web/#explore');
       assert.equal(await page.$eval('#dossier',el=>el.hidden),true);
+      await page.click('#archiveTab');
+      assert.equal(await page.$eval('#metric',e=>e.innerText),'2,889');
       await page.setViewport({width:390,height:844,deviceScaleFactor:2,isMobile:true,hasTouch:true});
       await page.emulateMediaFeatures([{name:'prefers-reduced-motion',value:'reduce'}]);
       await page.goto(origin+'/#case',{waitUntil:'domcontentloaded'});
       await page.waitForSelector('#loading[hidden]');
-      await page.tap('[data-do="read1"]');
+      await page.tap('[data-do="next"]');
       await wait(250);
-      assert.match(await page.$eval('#fileBody',el=>el.innerText),/Bangladesh Bank/);
+      assert.match(await page.$eval('#fileBody',el=>el.innerText),/Philippines/);
       await shot('touchHorizon');
       const fallback=await page.browser().newPage();
       const requests=[];
@@ -56,7 +58,8 @@ server.listen(0,'127.0.0.1',async()=>{
       const frame=await (await fallback.waitForSelector('iframe')).contentFrame();
       await frame.waitForSelector('main');
       const brief=await frame.$eval('main',el=>el.innerText);
-      for(const id of ['#644','#842','#1016','10.5281/zenodo.11108195','presumed innocent'])assert.ok(brief.includes(id),id);
+      for(const id of ['Bangladesh Bank','#842','$81M','10.5281/zenodo.11108195','presumed innocent'])assert.ok(brief.includes(id),id);
+      assert.doesNotMatch(brief,/Lazarus|WannaCry|Sony Pictures/);
       assert.ok(requests.every(url=>url.startsWith(origin+'/')));
       assert.equal(requests.filter(url=>url.endsWith('/archive.json')).length,1);
       await fallback.close();

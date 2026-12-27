@@ -98,7 +98,7 @@ export async function createGlobe(onPick,loaded){
   function fly(lat,lon,zoom,ms=820){
     stopSpin();dropHover();
     const delta=lon-cam.lon;
-    const tilt=data.length===1&&data[0].exhibit?1:0;
+    const tilt=data.length===1&&data[0].oblique?1:0;
     if(reduced){flight=null;setCamera(lat,lon,zoom,tilt);return}
     flight={...cam,t:performance.now(),a:lat,b:cam.lon+delta-360*Math.round(delta/360),z:zoom,tilt,ms};
   }
@@ -179,8 +179,8 @@ export async function createGlobe(onPick,loaded){
     if(p.z<=0)return;
     if(e.exhibit){
       // Uniform markers for case exhibits. Neither size nor color encodes severity.
-      const color='#f8f9fa',s=bright?14:11;
-      glow(c,p.x,p.y,bright?37:27,'#d4dbe2');
+      const color='#fffaf0',s=bright?14:11;
+      glow(c,p.x,p.y,bright?39:27,'#fcb96b');
       disc(c,p.x,p.y,s,'#090a0bbf',color,1.3);
       disc(c,p.x,p.y,4.6,color);
       c.beginPath();
@@ -213,7 +213,7 @@ export async function createGlobe(onPick,loaded){
     const small=bounds.width<530||bounds.height<345;
     const label=small?e.shortName:e.exhibit;
     c.font='600 '+(small?11:14)+'px "Segoe UI",Arial,sans-serif';
-    const w=Math.ceil(c.measureText(label).width)+22,h=small?24:44;
+    const w=Math.max(Math.ceil(c.measureText(label).width),small?0:e.role.length*6.3)+22,h=small?24:44;
     const lift=small?20:Math.min(62,r*.17);
     const top=p.y-h-lift>bounds.top&&(!e.below||p.y+h+lift>bounds.bottom);
     const yy=p.y+(top?-h-lift:lift);
@@ -229,7 +229,7 @@ export async function createGlobe(onPick,loaded){
     c.textBaseline='middle';c.fillStyle='#fff';c.fillText(label,xx+11,yy+(small?12:29));
     if(!small){
       c.fillStyle='#bfc5cb';c.font='500 11px Consolas,monospace';
-      c.fillText(e.code+'  /  '+e.year,xx+11,yy+12);
+      c.fillText(e.role,xx+11,yy+12);
     }
     hits.push({box:[xx,yy,w,h],e});
   }
@@ -345,7 +345,7 @@ export async function createGlobe(onPick,loaded){
     if(!item)return dropHover();
     if(hover!==item){hover=item;frameDirty=true}
     overlay.style.cursor='pointer';
-    tip.textContent=item.exhibit?item.name+' · Selected receiver\n'+item.exhibit+' · #'+item.id:
+    tip.textContent=item.exhibit?item.name+' · '+item.role+'\n'+item.exhibit+' · Case #'+item.id:
       item.archive?item.name+' · '+item.count.toLocaleString('en-US')+' historical incident'+(item.count===1?'':'s')+'\nReported receiver location':
       item.code?item.name+' · '+item.count.toLocaleString('en-US')+' complaints in 2025':
       'Simulated '+types[item.type].label+' · '+timestamp(item.time)+' UTC\n'+item.from.name+' → '+item.to.name;
