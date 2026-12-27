@@ -4,6 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#090a0b">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Investigate the public record behind Sony Pictures, Bangladesh Bank and WannaCry in a historical 3D incident atlas.">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <link rel="icon" href="./mark.svg">
   <link rel="stylesheet" href="./style.css">
@@ -11,6 +13,7 @@
   <link rel="stylesheet" href="./investigate.css">
   <link rel="stylesheet" href="./briefing.css">
   <link rel="stylesheet" href="./dossier.css">
+  <link rel="stylesheet" href="./handoff.css">
   <title>Nightglass · Public incident atlas</title>
 </head>
 <body>
@@ -127,6 +130,7 @@
     </div>
   </section>
   <dialog id="reader"><div id="sourceText"></div></dialog>
+  <dialog id="handoff" aria-labelledby="taskTitle"></dialog>
   <dialog id="compareDialog" aria-labelledby="compareHeading">
     <div class="modal-title"><h2 id="compareHeading">Compare queries</h2><button type="button" data-dismiss class="square" aria-label="Close" data-icon="close"></button></div>
     <div id="compareBody"></div>
@@ -200,7 +204,15 @@
       <button class="primary" type="submit">Add to simulation</button>
     </form>
   </dialog>
-  <div id="loading" role="status"><img src="./mark.svg" alt=""><span>Loading local map…</span></div>
+  <div id="loading">
+    <div class="bootBrand"><img src="./mark.svg" alt="">Nightglass</div>
+    <div class="bootOrbit" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="bootInfo">
+      <progress id="bootProgress" aria-label="Atlas resources loaded" max="7" value="0"></progress>
+      <div id="bootText" role="status">Opening the public incident atlas…</div>
+      <button id="readWithoutMap" hidden>Read the public brief</button>
+    </div>
+  </div>
   <noscript>Enable JavaScript to explore the local map.</noscript>
   <script type="module" src="./app.js"></script>
 </body>

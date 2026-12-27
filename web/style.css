@@ -188,8 +188,19 @@ dialog code{display:block;margin:12px 0;line-height:1.55}
 dialog .primary{margin-top:20px;background:#e2e5e8;color:#1d2023}
 dialog .primary:hover{background:white}
 #error{color:#b1b6bb}
-#loading{background:#08090a;z-index:12;display:flex;align-items:center;justify-content:center;gap:15px;font-size:16px;color:#e2e5e8;padding:10vw}
-#loading img{width:40px}
+#loading{background:radial-gradient(ellipse at 50% 85%,#1d2025 0%,#090b0d 50%,#050608 85%);isolation:isolate;z-index:12;display:grid;align-content:center;justify-items:center;gap:32px;overflow:hidden;color:#eef1f4;padding:6vw}
+.bootBrand{display:flex;align-items:center;gap:16px;font:630 clamp(18px,3.2vw,34px) var(--display);letter-spacing:.18em;text-transform:uppercase}
+#loading img{width:1.75em}
+.bootInfo{width:min(86vw,360px);font:13px/1.6 var(--font);color:#c7ccd0;text-align:center}
+#bootProgress{display:block;width:100%;height:2px;appearance:none;border:0;background:#363b40;margin:0 auto 14px;color:white}
+#bootProgress::-webkit-progress-bar{background:#363b40}
+#bootProgress::-webkit-progress-value{background:white;transition:width .22s}
+#bootProgress::-moz-progress-bar{background:white}
+.bootOrbit{position:absolute;z-index:-1;top:70%;width:max(125vw,100vh);aspect-ratio:1;transform:rotate(-11deg);border-radius:50%;border:1px solid #dee7f6aa;background:linear-gradient(155deg,#262c35aa,#060708 22%);box-shadow:0 -3px 28px #bfd8ff36,inset 0 6px 38px #d9ecff1f}
+.bootOrbit i{position:absolute;inset:-1px 16%;border:1px solid #cbd7e321;border-radius:50%}
+.bootOrbit i+i{inset:-1px 33%}
+.bootOrbit i:last-child{inset:5% -20%;height:15%}
+#readWithoutMap{margin:16px auto;padding:10px 16px;border:1px solid #626a74;border-radius:3px}
 @media(min-width:1700px){
  :root{--header:78px;--gap:36px;--bottom:102px}
  #viewport{left:calc(var(--pad) + 242px)}

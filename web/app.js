@@ -354,11 +354,22 @@ function bind(){
   mobile.onchange=()=>{document.body.classList.remove('collapsed');$('log').classList.remove('mobile-open')};
   buildForm();
 }
+const recordsFile=getData('archive').catch(error=>{console.warn(error);return null});
 async function init(){
-  [report,basemap,globe]=await Promise.all([getData('ic3'),getData('basemap'),createGlobe(item=>dossier?.active()?dossier.pick(item):item.archive?archive.pick(item):inspect(item))]);
+  const loaded=value=>{
+    const progress=$('bootProgress');
+    if(progress.hidden)return value;
+    progress.value++;
+    $('bootText').textContent=progress.value===progress.max?'Rendering the globe…':'Preparing map and records · '+progress.value+' of '+progress.max;
+    return value;
+  };
   let data;
+  [report,basemap,globe,data]=await Promise.all([
+    getData('ic3').then(loaded),getData('basemap').then(loaded),
+    createGlobe(item=>dossier?.active()?dossier.pick(item):item.archive?archive.pick(item):inspect(item),loaded),recordsFile.then(loaded)
+  ]);
   try {
-    data=await getData('archive');
+    if(!data)throw Error('Historical file unavailable');
     archive=historical(data,globe,{openLog,hideLog,showSources,
       syncRegion:name=>{state.region=name;options()}});
   } catch(error) {
@@ -379,9 +390,38 @@ async function init(){
     console.error(error);
     $('openFile').title='Case study unavailable';
   }
+  if(!dossier&&location.hash!=='#explore'){
+    $('bootProgress').hidden=true;
+    $('bootText').textContent='The historical case could not be loaded. Reload to retry.';
+    const button=$('readWithoutMap');
+    button.textContent='Open Explorer in simulation mode';
+    button.hidden=false;
+    button.onclick=()=>{history.replaceState(null,'','#explore');$('loading').hidden=true};
+    return;
+  }
   $('loading').hidden=true;
 }
-init().catch(error=>{
+init().catch(async error=>{
   console.error(error);
-  $('loading').lastElementChild.textContent='Map unavailable. '+error.message;
+  $('bootProgress').hidden=true;
+  $('bootText').textContent='Map unavailable. '+error.message;
+  // The public brief remains readable even when graphics acceleration is disabled.
+  try{
+    const [data,{buildIndex},{exhibits,buildReport},{caseHTML}]=await Promise.all([
+      recordsFile,import('./query.js'),import('./case-file.js'),import('./case-report.js')
+    ]);
+    if(!data)return;
+    const entries=exhibits(data,buildIndex(data));
+    const brief=buildReport(data,entries,{ids:entries.map(e=>e.id),court:true,share:false},new Date().toISOString());
+    const button=$('readWithoutMap');
+    button.hidden=false;
+    button.textContent='Read all three exhibits without 3D';
+    button.onclick=()=>{
+      const frame=document.createElement('iframe');
+      frame.title='Nightglass public brief';
+      frame.srcdoc=caseHTML(brief);
+      frame.style.cssText='position:fixed;inset:0;width:100%;height:100%;border:0';
+      document.body.replaceChildren(frame);
+    };
+  }catch(failure){console.warn(failure)}
 });

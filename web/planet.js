@@ -111,7 +111,10 @@ void main(){
             float shadow=textureGrad(clouds,geo(frame*shadowPos),dx*1.25,dy*1.25).r;
             color*=1.-.36*shadow*lit;
             vec3 white=mix(vec3(.28,.30,.32),vec3(.92,.955,1.),twilight*day);
-            white*=.83+.22*cloud;
+            // Sample the sunward flank of the cloud deck for high-altitude relief.
+            vec3 flank=normalize(cn+sun*.0021);
+            float ridge=cloud-textureGrad(clouds,geo(frame*flank),dx*.86,dy*.86).r;
+            white*=.83+.22*cloud+clamp(ridge*1.3,-.32,.29)*twilight;
             float alpha=cloudAmount*cloud*(.29+.48*day*twilight);
             color=mix(color,white,alpha);
         }
@@ -142,7 +145,7 @@ void main(){
     result=vec4(color,1.);
 }`;
 
-export async function buildPlanet(canvas) {
+export async function buildPlanet(canvas,loaded=()=>{}) {
   const gl=canvas.getContext('webgl2',{antialias:false,alpha:false,depth:false,powerPreference:"high-performance"});
   if(!gl) throw Error("Nightglass needs WebGL 2. Enable graphics acceleration in Chrome or Edge and reopen the demo.");
   const program=gl.createProgram();
@@ -158,19 +161,34 @@ export async function buildPlanet(canvas) {
   gl.useProgram(program);
   const uniform=name=>gl.getUniformLocation(program,name);
   const fields=await (await fetch('./data/fields.json')).json();
-  const width=Math.min(8192,gl.getParameter(gl.MAX_TEXTURE_SIZE));
-  const maps=Promise.all(['regions','clouds'].map(async name=>{
+  const handheld=matchMedia('(pointer: coarse) and (max-width: 900px)').matches;
+  const width=Math.min(handheld?4096:8192,gl.getParameter(gl.MAX_TEXTURE_SIZE));
+  async function fieldBytes(name){
     const response=await fetch('./assets/'+name+'.bin.gz');
     if(!response.ok)throw Error('Missing globe field '+name);
-    const stream=response.body.pipeThrough(new DecompressionStream('gzip'));
-    const bytes=new Uint8Array(await new Response(stream).arrayBuffer());
-    if(bytes.length!==fields[name].width*fields[name].height)throw Error('Invalid globe field '+name);
+    // A host can send the file verbatim or label it as an encoded response.
+    // In the latter case fetch has already decoded the stream.
+    const size=fields[name].width*fields[name].height;
+    const source=await response.blob();
+    const raw=source.size===size?source:new Response(source.stream().pipeThrough(new DecompressionStream('gzip')));
+    const bytes=new Uint8Array(await raw.arrayBuffer());
+    if(bytes.length!==size)throw Error('Invalid globe field '+name);
+    loaded();
     return bytes;
-  }));
-  for(const [i,file] of ['earth.png','night.jpg'].entries()) {
+  }
+  async function texture(file){
     const response=await fetch('./assets/'+file);
     if(!response.ok) throw Error('Missing local basemap asset '+file);
-    const source=await createImageBitmap(await response.blob(),{resizeWidth:width,resizeHeight:width/2,resizeQuality:'high'});
+    const blob=await response.blob();
+    loaded();
+    return blob;
+  }
+  // Transfer in parallel but decode one large RGBA surface at a time.
+  const [regions,clouds,...textures]=await Promise.all([
+    fieldBytes('regions'),fieldBytes('clouds'),texture('earth.png'),texture('night.jpg')
+  ]);
+  for(const [i,blob] of textures.entries()) {
+    const source=await createImageBitmap(blob,{resizeWidth:width,resizeHeight:width/2,resizeQuality:'high'});
     gl.activeTexture(gl.TEXTURE0+i);
     gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());
     gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,source);
@@ -181,7 +199,6 @@ export async function buildPlanet(canvas) {
     gl.generateMipmap(gl.TEXTURE_2D);
     gl.uniform1i(uniform(i?'night':'earth'),i);
   }
-  const [regions,clouds]=await maps;
   for(const [i,name] of ['regions','clouds'].entries()){
     const source=fields[name];
     let field=i?clouds:regions,w=source.width;

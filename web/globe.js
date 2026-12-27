@@ -61,13 +61,14 @@ export function inspectionCamera(e){
   return [Math.asin(clamp(b,-1,1))/rad,Math.atan2(a,d)/rad,zoom];
 }
 
-export async function createGlobe(onPick){
+export async function createGlobe(onPick,loaded){
   const planet=document.querySelector('#planet'), overlay=document.querySelector('#overlay');
   const c=overlay.getContext('2d'),tip=document.querySelector('#tooltip');
-  const drawPlanet=await buildPlanet(planet);
+  const drawPlanet=await buildPlanet(planet,loaded);
   const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const options={style:'orbit',clouds:true,borders:true,lights:true,grid:false,labels:true,motion:!reduced};
-  const cam={lat:26,lon:-34,zoom:1};
+  const cam={lat:26,lon:-34,zoom:1,oblique:0};
+  let view=basis(cam.lat,cam.lon);
   let data=[],selected=null,hover=null,flight=null,dirty=true,frameDirty=true;
   let width,height,dpr,x,y,r,base,bounds,previous=performance.now(),clock=0,hits=[];
   let moving=false,spin=false,countryIndex=new Map(),painted=null,focused=null;
@@ -89,15 +90,17 @@ export async function createGlobe(onPick){
   new ResizeObserver(resize).observe(document.querySelector('#viewport'));
   window.addEventListener('resize',resize);
   resize();
-  function setCamera(lat,lon,zoom){
+  function setCamera(lat,lon,zoom,oblique=cam.oblique){
     cam.lat=clamp(lat,-89.85,89.85);cam.lon=lon;cam.zoom=clamp(zoom,.65,5);
+    cam.oblique=oblique;
     dirty=true;
   }
   function fly(lat,lon,zoom,ms=820){
     stopSpin();dropHover();
     const delta=lon-cam.lon;
-    if(reduced){flight=null;setCamera(lat,lon,zoom);return}
-    flight={...cam,t:performance.now(),a:lat,b:cam.lon+delta-360*Math.round(delta/360),z:zoom,ms};
+    const tilt=data.length===1&&data[0].exhibit?1:0;
+    if(reduced){flight=null;setCamera(lat,lon,zoom,tilt);return}
+    flight={...cam,t:performance.now(),a:lat,b:cam.lon+delta-360*Math.round(delta/360),z:zoom,tilt,ms};
   }
   function focus(e){
     focused=countryIndex.get(e.code);
@@ -121,7 +124,7 @@ export async function createGlobe(onPick){
   function unproject(px,py){
     const u=(px-x)/r,v=(y-py)/r,sq=1-u*u-v*v;
     if(sq<.002)return;
-    const z=Math.sqrt(sq),m=basis(cam.lat,cam.lon);
+    const z=Math.sqrt(sq),m=view;
     const component=i=>u*m[i]+v*m[i+3]+z*m[i+6];
     return {lat:Math.asin(clamp(component(1),-1,1))/rad,lon:Math.atan2(component(0),component(2))/rad};
   }
@@ -264,7 +267,7 @@ export async function createGlobe(onPick){
       const k=f.ms<400?1-(1-t)**3:t*t*t*(10+t*(6*t-15));
       const travel=f.ms<400?0:Math.min(1,hypot(f.a-f.lat,f.b-f.lon)/105);
       const scale=Math.exp(Math.log(f.zoom)*(1-k)+Math.log(f.z)*k);
-      setCamera(f.lat+(f.a-f.lat)*k,f.lon+(f.b-f.lon)*k,scale/(1+travel*.47*sin(k*Math.PI)));
+      setCamera(f.lat+(f.a-f.lat)*k,f.lon+(f.b-f.lon)*k,scale/(1+travel*.47*sin(k*Math.PI)),f.oblique+(f.tilt-f.oblique)*k);
       if(t>=1)flight=null;
     }
     if(spin)setCamera(cam.lat,cam.lon+delta*.004,cam.zoom);
@@ -272,7 +275,14 @@ export async function createGlobe(onPick){
     if(animate)clock+=delta;
     if(dirty||frameDirty||animate){
       r=base*cam.zoom;
-      const m=basis(cam.lat,cam.lon);
+      // Lower the visible horizon into the frame on individual exhibits.
+      // Rotate the sphere by the matching angle to hold the geographic focus
+      // in place. Rendering, marker projection and picking share this basis.
+      const shift=cam.oblique*clamp(1-.83/cam.zoom,0,.70);
+      const tilt=Math.min(Math.asin(shift),(cam.lat+89.85)*rad);
+      y=bounds.y+bounds.height/2+r*sin(tilt);
+      view=basis(cam.lat-tilt/rad,cam.lon);
+      const m=view;
       const area=(hover||selected)?.code?(hover||selected):focused||(data.length===1&&data[0].code?data[0]:null);
       if(dirty||painted!==area)drawPlanet({x,y,r,basis:m,dpr},options,area);
       if(dirty)drawPlanet.locator(cam,m,bounds,r);

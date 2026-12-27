@@ -1,6 +1,7 @@
 import {icon} from './icons.js';
 import {exhibits,citations,caseContext,judgment,buildReport,legal,method,reviewed,coverage,attribution,docket} from './case-file.js';
 import {evidenceRows,esc,exportCase,link,sourceDate} from './case-report.js';
+import {openHandoff} from './handoff.js';
 
 const $=id=>document.getElementById(id);
 const storeKey='nightglass.dossier.11108195.v1';
@@ -53,7 +54,8 @@ export function createDossier(data,index,globe,ui){
         ${['Globe','Investigate','Brief'].map((label,i)=>action('stage'+i,'<span>'+number(i+1)+'</span>'+label)).join('')}
       </div>
       <div class="fileTools">
-        ${action('explore',icon('layers',17)+'Explorer','ghost','title="Explore all datasets"')}
+        ${action('handoff',icon('handoff',17)+'AI handoff','handoffButton','aria-haspopup="dialog" title="Prepare a public evidence task for Astra or Dots"')}
+        ${action('explore',icon('layers',17)+'<span>Explorer</span>','ghost','aria-label="Explorer" title="Explore all datasets"')}
         ${action('full',icon('expand',18),'square','id="fileFull" title="Full screen (F)" aria-label="Full screen"')}
       </div>
     </div>
@@ -75,8 +77,12 @@ export function createDossier(data,index,globe,ui){
     const e=stage===1?current():stage===2?entryForSlide():null;
     const pins=(e?[e]:stage===0?entries:selected()).map(v=>v.pin);
     globe.show(pins,e?.pin||null);
-    if(e)globe.fly(e.pin.lat-6,e.pin.lon+10,matchMedia('(max-width:760px)').matches?1.06:1.33);
-    else globe.fly(46,-5,1.01);
+    if(e){
+      // Move the camera only. The focus is a country, never an incident location.
+      const closeup={US:1.39,BD:2.18,GB:1.86}[e.country];
+      const zoom=matchMedia('(max-width:760px)').matches?closeup*.84:closeup;
+      globe.fly(e.pin.lat-7/zoom,e.pin.lon+13/zoom,zoom,940);
+    }else globe.fly(46,-5,1.01);
   }
   function mapText(e){
     const title=e?'#'+e.id+' &nbsp; / &nbsp; '+esc(e.place):'Selected receivers';
@@ -235,6 +241,14 @@ export function createDossier(data,index,globe,ui){
     $('fileFull').innerHTML=icon(full?'shrink':'expand',18);
     $('fileFull').setAttribute('aria-label',full?'Exit full screen':'Full screen');
   }
+  function previewRow(node){
+    const key=node?.closest?.('.fileRow')?.dataset.do;
+    const entry=key?.startsWith('read')?entries[+key.slice(4)]:
+      key?.startsWith('slide')?entries.find(e=>e.id===report.ids[+key.slice(5)-1]):null;
+    globe.preview(entry?.pin||null);
+  }
+  body.onpointerover=body.onfocusin=e=>previewRow(e.target);
+  body.onpointerleave=body.onfocusout=()=>globe.preview(null);
   root.onclick=ev=>{
     const btn=ev.target.closest('[data-do]');
     if(!btn)return;
@@ -247,6 +261,7 @@ export function createDossier(data,index,globe,ui){
     else if(k==='inspectSlide')evidence(entries.indexOf(entryForSlide()));
     else if(k==='full')$('fullscreen').click();
     else if(k==='sources')sources();
+    else if(k==='handoff')openHandoff(stage===2?report:frozen(),stage===1?current()?.id:stage===2?presentationEntry()?.id:null);
     else if(k==='editNote'){$('fileNote').focus();body.scrollTop=body.scrollHeight}
     else if(k==='test')evidence(entries.length);
     else if(k==='back'||k==='next')advance(k==='next'?1:-1);

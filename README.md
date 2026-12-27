@@ -4,7 +4,7 @@
 
 ![Nightglass globe showing three selected receivers in the Lazarus case study](previews/Nightglass.png)
 
-[Evidence review](previews/Evidence.png) · [Test the link](previews/Link.png) · [Presentation](previews/Judgment.png) · [Phone](previews/Phone.png) · [Sample brief](previews/Report.png) · [HTML](previews/Lazarus.html) · [JSON](previews/Lazarus.json)
+[Evidence review](previews/Evidence.png) · [Test the link](previews/Link.png) · [AI handoff](previews/Handoff.png) · [Presentation](previews/Judgment.png) · [Phone](previews/Phone.png) · [Sample brief](previews/Report.png) · [HTML](previews/Lazarus.html) · [JSON](previews/Lazarus.json)
 
 **What connects Sony Pictures, Bangladesh Bank and WannaCry?** Start with the public impact reports. Then bring in the federal indictment and watch the assessment change. Every exhibit links to the corresponding allegation and a historical archive record.
 
@@ -12,7 +12,7 @@ Nightglass runs locally. The guided file and the 2,889-record archive use public
 
 ## Launch and restart
 
-Requires Python 3 and a modern WebGL 2 browser with graphics acceleration and gzip DecompressionStream support. All map assets and data are bundled. Only external citation links need internet access. No account or key is required.
+For local use, start Python 3 and open a modern WebGL 2 browser with graphics acceleration and gzip DecompressionStream support. All map assets and data are bundled. Only external links need internet access on localhost. No account or key is required.
 
 On Windows, extract the repository and double-click **Start Nightglass.cmd**. From a terminal, use the following commands.
 
@@ -23,6 +23,8 @@ python serve.py
 ```
 
 Use `python3` if your system uses that name. Keep the console open. The server binds only to [127.0.0.1](http://127.0.0.1:8765/) and prints an alternate address if port 8765 is occupied. Press **Ctrl+C** in its console to stop, then run the launcher again to restart. **Ctrl+Shift+R** reloads an open tab after changes and clears temporary events.
+
+**Static hosting.** The repository root opens `./web/` and preserves query parameters and the `#explore` shortcut. For GitHub Pages, the [branch publishing source](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site) is `main` and `/ (root)`. Other static hosts can serve `web/` directly. No build command is needed. For a presentation, open the site ahead of time so the roughly 27 MB of map assets and data can load. Keep the local launcher or [standalone brief](previews/Lazarus.html) available as a backup. If WebGL is unavailable, the app offers the full three-exhibit public brief without saved notes.
 
 ## Present the Lazarus file in 90 seconds
 
@@ -38,6 +40,16 @@ Open the [case study](http://127.0.0.1:8765/) and press **F**. All three inciden
 | ![Sony impact report and alleged act](previews/Evidence.png) | ![Opening judgment with all exhibits selected](previews/Judgment.png) |
 
 The scope and note autosave unencrypted for the current browser and port, independently of the archive case. Notes require an explicit checkbox to appear in the presentation or exports. Reload resets that checkbox. Review selections under **Test the link** before a repeat presentation. Explorer’s **Case study** button returns to the guided file. The prewritten assessments change with source scope and record count. They are editorial examples. No model or agency system is connected.
+
+## Optional OpenAI walkthrough
+
+![Bangladesh Bank exhibit from the guided case](previews/Horizon.png)
+
+1. Open **Bangladesh Bank → AI handoff → Astra**. Ask the audience whether it can state a final loss. Preview the task. It asks [GPT-6.3 Astra](https://openai.com/index/introducing-gpt-6-3-astra/) to challenge the wording, identify unsupported inferences and cite each correction. The bank statement and the amounts alleged in court support different claims.
+2. Close the handoff. Choose **Test the link → Impacts only**, then reopen **AI handoff**. The task drops the indictment and both DOJ announcements. Restore court records for the joint brief. The three cited pages count as one publication. The publication count does not measure independent confirmations.
+3. Choose **Dots** to preview a read-only follow-up for an eligible team. It asks for dated changes to the cited publications, inaccessible links and consequences for the judgment. [OpenAI’s Dots security guide](https://learn.chatgpt.com/docs/enterprise/dots-security) says Dots are unavailable in FedRAMP workspaces. Keep that review manual there.
+
+**Copy task** writes the displayed text to the clipboard on request. The selected brief supplies the public evidence. Choosing a focus changes the question while retaining the other selected exhibits. Analyst notes are always excluded, including notes opted into local exports. The app sends nothing to a model, schedules no work and makes no claim of agency authorization. Use only public demonstration material. Sites on the same browser origin can share unencrypted browser storage.
 
 ## Public record behind the walkthrough
 
@@ -119,6 +131,9 @@ With the server running, execute these commands from the project folder.
 ```powershell
 node tests/dossier.mjs
 node tests/dossier.cjs
+node tests/handoff.mjs
+node tests/handoff.cjs
+node tests/pages.cjs
 node tests/geometry.mjs
 node tests/query.mjs
 node tests/brief.mjs
@@ -136,12 +151,14 @@ node tests/archive.cjs
 
 Browser checks use existing Chrome and Puppeteer Core. Override `CHROME_PATH`, `PUPPETEER_CORE` or `NIGHTGLASS_URL` if needed. Use a bare origin without a trailing slash. The dossier tests cover 28 combinations of incident selection, source scope and note visibility, seven viewport sizes, globe selection, archive handoff, source locators, reload, exports and unexpected external requests.
 
+The handoff tests cover 76 combinations of scope, question and workflow, plus browser checks for oblique marker picking, note exclusion, clipboard success and refusal with a test double, reload and eight viewport sizes. The Pages test serves only the launcher and app locally under `/Nightglass/`. It checks raw and HTTP-decoded gzip assets, touch emulation, reduced motion, unavailable graphics and a missing archive. It does not contact a hosting provider.
+
 Optional offline checks require the original CSVs and Zenodo metadata in `.cache`. Run `python tests/summary-source.py` to compare counts and drill-down IDs against 14 CSV queries. Run `python tests/compare-source.py "$HOME\Downloads\eurepoc_global_database_1.2.json"` to check the two serializations and app extract. The second check reads a separately supplied JSON file. Neither test fetches data. The app needs neither file set at runtime.
 
 ## Rendering and verification
 
 [Simulation](previews/Global.png) · [Regional detail](previews/Asia.png) · [Phone briefing](previews/BriefingPhone.png) · [Performance results](previews/Performance.json)
 
-The WebGL renderer uses a ray–sphere intersection, a raised cloud shell, hillshade, several scales of night-light glow and an atmospheric rim. Relief is visual shading. The underlying sphere has no elevation displacement. Country picking uses an 8,192 × 4,096 lookup derived from the same Natural Earth file as the map. It can differ slightly from drawn boundaries. The packaged fields require no rebuild. The optional offline generator `python tools/planet_fields.py` uses the cached GeoJSON, NumPy, SciPy and Pillow. [Field hashes](web/data/fields.json) refer to decompressed data.
+The WebGL renderer uses a ray–sphere intersection, a raised cloud shell, hillshade, several scales of night-light glow and an atmospheric rim. Oblique exhibit views use the same camera basis for the surface, labels and picking. Relief is visual shading. The underlying sphere has no elevation displacement. Country picking uses an 8,192 × 4,096 lookup derived from the same Natural Earth file as the map. It can differ slightly from drawn boundaries. Small touch screens use a 4,096-pixel texture width cap to reduce graphics memory. The packaged fields require no rebuild. The optional offline generator `python tools/planet_fields.py` uses the cached GeoJSON, NumPy, SciPy and Pillow. [Field hashes](web/data/fields.json) refer to decompressed data.
 
 Run `node tests/performance.cjs` for a local comparison. It substitutes the previous fragment shader in memory, keeping the current camera, overlays and data constant. Each run samples browser animation callbacks for 2.5 seconds per viewport during auto-rotation in headless Chrome. These samples measure browser frame intervals. They do not measure GPU execution time, physical device frame delivery or sustained performance.
