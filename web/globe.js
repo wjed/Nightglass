@@ -98,7 +98,7 @@ export async function createGlobe(onPick,loaded){
   function fly(lat,lon,zoom,ms=820){
     stopSpin();dropHover();
     const delta=lon-cam.lon;
-    const tilt=data.length===1&&data[0].oblique?1:0;
+    const tilt=((data.length===1&&data[0].oblique)||(selected?.ronin&&selected.oblique))?1:0;
     if(reduced){flight=null;setCamera(lat,lon,zoom,tilt);return}
     flight={...cam,t:performance.now(),a:lat,b:cam.lon+delta-360*Math.round(delta/360),z:zoom,tilt,ms};
   }
@@ -178,6 +178,12 @@ export async function createGlobe(onPick,loaded){
     const p=project(vector(e),m);
     if(p.z<=0)return;
     if(e.exhibit){
+      if(e.ronin&&!bright){
+        glow(c,p.x,p.y,12,'#aedfff');
+        disc(c,p.x,p.y,3.6,'#c3e7fa','#071521',1.3);
+        hits.push({...p,e,radius:6});
+        return;
+      }
       // Uniform markers for case exhibits. Neither size nor color encodes severity.
       const color='#fffaf0',s=bright?14:11;
       glow(c,p.x,p.y,bright?39:27,'#fcb96b');
@@ -345,7 +351,7 @@ export async function createGlobe(onPick,loaded){
     if(!item)return dropHover();
     if(hover!==item){hover=item;frameDirty=true}
     overlay.style.cursor='pointer';
-    tip.textContent=item.exhibit?item.name+' · '+item.role+'\n'+item.exhibit+' · Case #'+item.id:
+    tip.textContent=item.exhibit?item.name+' · '+item.role+'\n'+item.exhibit+(item.ronin?' · Ronin Bridge':' · Case #'+item.id):
       item.archive?item.name+' · '+item.count.toLocaleString('en-US')+' historical incident'+(item.count===1?'':'s')+'\nReported receiver location':
       item.code?item.name+' · '+item.count.toLocaleString('en-US')+' complaints in 2025':
       'Simulated '+types[item.type].label+' · '+timestamp(item.time)+' UTC\n'+item.from.name+' → '+item.to.name;

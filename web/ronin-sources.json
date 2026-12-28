@@ -1,0 +1,74 @@
+{
+  "fbi": {
+    "name": "FBI",
+    "title": "Attribution statement",
+    "date": "2022-04-14",
+    "locator": "Opening statement",
+    "summary": "The FBI attributed a theft it valued at $620M to Lazarus Group and APT38. It described March 29 as the reporting date. Attribution says nothing about physical location.",
+    "url": "https://www.fbi.gov/news/press-releases/fbi-statement-on-attribution-of-malicious-cyber-activity-posed-by-the-democratic-peoples-republic-of-korea"
+  },
+  "chain": {
+    "name": "Chainalysis",
+    "title": "Private tracing analysis",
+    "date": "2022-09-08",
+    "locator": "Seizures and cross-chain example",
+    "summary": "The firm reported two withdrawals, over 12,000 addresses and more than $30M seized. It illustrated one cross-chain example. This is the tracing firm's account, without an itemized disbursement record.",
+    "url": "https://www.chainalysis.com/blog/axie-infinity-ronin-bridge-dprk-hack-seizure/"
+  },
+  "bridge": {
+    "name": "Ronin Network",
+    "title": "Bridge reopening",
+    "date": "2022-06-28",
+    "locator": "Bridge refill and user funds",
+    "summary": "The operator distinguished backing user balances from a remaining shortfall in the DAO treasury. It uses March 29 for the drain, unlike the Dutch account. User reimbursement does not establish recovery from the thieves.",
+    "url": "https://blog.roninchain.com/p/the-ronin-bridge-is-open-"
+  },
+  "norway": {
+    "name": "Økokrim",
+    "title": "Norwegian seizure",
+    "date": "2023-02-16",
+    "locator": "Opening and FBI cooperation",
+    "summary": "Norway reported seizing almost NOK 60M in the Axie investigation. It described cooperation with FBI tracing specialists. This notice alone establishes no return.",
+    "url": "https://www.okokrim.no/record-cryptocurrency-seizure-in-the-axie-case.6585495-549344.html"
+  },
+  "filing": {
+    "name": "U.S. District Court filing",
+    "title": "ChipMixer complaint",
+    "date": "2023-03-14",
+    "locator": "2:23-mj-00528 · PDF pp. 23–24",
+    "summary": "An FBI affidavit links ChipMixer to both Axie and Harmony proceeds. That connection cannot allocate a share of the service-wide seizure to Ronin.",
+    "url": "https://www.justice.gov/opa/press-release/file/1574581/dl#page=24"
+  },
+  "doj": {
+    "name": "U.S. Department of Justice",
+    "title": "ChipMixer takedown",
+    "date": "2023-03-15",
+    "locator": "Opening, charges and partner credits",
+    "summary": "Germany seized more than $46M in a wider operation. DOJ described a defendant from Vietnam and acknowledged Polish and Swiss assistance. These are case connections, not locations of funds. Charges are allegations.",
+    "url": "https://www.justice.gov/archives/opa/pr/justice-department-investigation-leads-takedown-darknet-cryptocurrency-mixer-processed-over-3"
+  },
+  "dutch": {
+    "name": "Openbaar Ministerie",
+    "title": "Dutch prosecution statement",
+    "date": "2024-03-27",
+    "locator": "Opening case narrative · Dutch",
+    "summary": "Prosecutors dated the theft to March 23 and disclosure to March 29. They valued the theft at $625M and alleged nearly $450M was laundered through Tornado Cash. This was a prosecution claim, not a recovery or a judgment.",
+    "url": "https://www.om.nl/actueel/nieuws/2024/03/27/64-maanden-cel-geeist-tegen-mastermind-cryptomixer-tornado-cash"
+  },
+  "oslo": {
+    "name": "Økokrim",
+    "title": "Confiscation and transfer",
+    "date": "2024-06-07",
+    "locator": "Opening and transfer paragraph",
+    "summary": "The Oslo decision covered the prior year's seizure. Økokrim reported transferring that entire amount to Ronin Network. This is a change of status for one pool, not another recovery.",
+    "url": "https://www.okokrim.no/nok-60-million-confiscated-in-the-axie-case.6671030-549344.html"
+  },
+  "corp": {
+    "name": "Sky Mavis",
+    "title": "Company jurisdiction",
+    "date": "Undated · 2024 file label",
+    "locator": "Privacy policy §1.1 · PDF p. 1",
+    "summary": "Sky Mavis describes itself as incorporated in Singapore. This later corporate record supports the legal domicile only. It does not locate any wallets.",
+    "url": "https://cdn.skymavis.com/files/skymavis-privacypolicy-10122024.pdf"
+  }
+}

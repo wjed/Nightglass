@@ -1,0 +1,108 @@
+/* Ronin case. The source and audit views share Nightglass's map and reading pane. */
+.ronin{--ice:#a5dfed;--warm:#f1cf92;--pale:#bfd1de}
+.ronin #fileBody{margin-block:auto}
+.ronin #fileBody h1{letter-spacing:-.045em;line-height:1.08}
+.ronin[data-stage="0"] #fileBody h1{font-size:clamp(42px,4.6vw,84px)}
+.ronin h2{font:550 clamp(22px,2.2vw,40px)/1.16 var(--display);letter-spacing:-.025em}
+.ronin #fileBody>.caseTag:first-child{color:var(--pale)}
+.ronin #fileBody>.caseTag:first-child:before{background:repeating-linear-gradient(117deg,#89baca 0 1px,transparent 1px 4px)}
+#dossier.ronin #caseAtlas button{height:33px;min-width:31px;padding:0 7px}
+#dossier.ronin #caseAtlas [aria-pressed=true]{background:#c9eef5}
+.ronin #casePassage{max-width:395px}
+.rMetrics{display:grid;grid-template-columns:1fr 1fr;gap:20px;border-block:1px solid var(--caseRule);padding:18px 0;margin-top:var(--gapCase)}
+.rMetrics div{font:12px var(--mono);display:flex;align-items:baseline;gap:10px;color:#c5dce7}
+.rMetrics div+div{padding-left:20px;border-left:1px solid var(--caseRule)}
+.rMetrics strong{font:530 clamp(26px,2.05vw,39px) var(--display);letter-spacing:-.04em;color:white}
+.rRefs{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-top:8px}
+#dossier .rRef,#dossier .rHint{color:var(--ice);font-size:13px;gap:5px;text-align:left;padding:4px 0}
+#dossier .rRef:hover,#dossier .rHint:hover{color:#fff;text-decoration:underline;background:none}
+.rLines{margin-top:var(--gapCase);border-bottom:1px solid var(--caseRule)}
+#dossier .rLines button,#dossier .rLedger button{border-top:1px solid var(--caseRule);border-radius:0;display:grid;grid-template-columns:auto 1fr auto;text-align:left;width:100%;gap:15px;padding:15px 4px}
+.rLines svg:first-child{color:#a5dfed}
+.rBefore{padding:12px 14px;border:1px solid #c6def021;background:#0a1118;color:#c1d0df;font-size:14px;line-height:1.43}
+.rBefore .caseTag,.rResponse .caseTag{margin-bottom:6px}
+.rResponse .caseTag{color:#9fe9d5}
+.rLines span,.rLedger span{font-size:16px;font-weight:560}
+.rLines small,.rSwitch small,.rCount small{display:block;color:#acbac9;font:13px/1.46 var(--font);margin-top:4px}
+.rFlow{margin-top:var(--gapCase);border-block:1px solid var(--caseRule);padding:13px 0}
+.rFlow div{display:flex;gap:15px;align-items:center;color:#f6faff}
+.rFlow div i{border:1px solid #709bab;border-radius:50%;font:12px var(--mono);height:28px;width:28px;text-align:center;line-height:26px;color:var(--ice);background:#172833}
+.rFlow div span{font:13px var(--mono);color:var(--ice);margin-left:auto}
+.rFlow small{position:relative;display:block;padding:6px 20px;border-left:1px solid #7191ab;margin-left:14px;color:#a6b9c7}
+.rFlow small:after{position:absolute;content:'';width:5px;height:5px;border-bottom:1px solid #bef1ff;border-right:1px solid #bef1ff;transform:rotate(45deg);left:-3.5px;top:44%}
+@media(prefers-reduced-motion:no-preference){
+ .rFlow small:after{animation:chainStep 3.6s ease-in-out infinite}
+ .rFlow small:nth-child(4):after{animation-delay:1.8s}
+ @keyframes chainStep{0%{top:5%;opacity:.3}12%{opacity:1}40%{top:82%;opacity:1}48%{top:82%;opacity:.1}50%,100%{top:5%;opacity:.15}}
+}
+.rRefs small,.rLedger small,.ronin #rAssist small{font:12px/1.35 var(--font);color:#bcc9d6}
+.rLedger{margin-top:15px;border-bottom:1px solid var(--caseRule)}
+#dossier .rLedger button{padding:13px 4px;gap:8px}
+.rLedger button small{text-align:right}
+#dossier .rSwitch,.rCount{display:flex;width:100%;gap:12px;align-items:center;text-align:left;margin:14px 0;padding:14px;border:1px solid #e8bd754f;background:#d6b46c0c}
+#dossier .rSwitch{color:var(--warm)}
+.rSwitch span{flex:1}
+.rSwitch em{font:11px var(--mono);text-transform:uppercase;letter-spacing:.045em}
+#dossier .rSwitch[aria-pressed=true],.rCount{color:#b7eddf;border-color:#85ddca55;background:#89ddde09}
+#dossier .rSwitch:hover{border-color:#b7cddb}
+.rCount strong{font:500 38px var(--display);padding-inline:8px 18px;border-right:1px solid var(--caseRule)}
+.rCount span{font-weight:600}
+#dossier .rModel{display:flex;width:100%;justify-content:flex-start;background:#d8f0f6;color:#102128;min-height:43px;padding:10px 14px;margin:15px 0 0;font-weight:600}
+#dossier .rModel svg:last-child{margin-left:auto}
+#dossier .rModel:hover{background:white}
+.rResponse article{padding:11px 0;border-top:1px solid var(--caseRule);color:#e9edf1}
+.rResponse article p{margin:0}
+.rResponse .rRefs{margin:3px 0 0}
+.rResponse q{display:block;font-size:13px;color:#bccbd7;line-height:1.38;border-left:1px solid #8cabc4;padding-left:10px;margin-top:5px}
+.rResponse{margin:10px 0}
+.rResponse .aiGap{margin-top:10px}
+#dossier .rResponse .aiMeta{font-family:var(--mono);font-size:11px}
+.rError{color:var(--warm);padding:10px;border:1px solid #fac47166}
+.ronin #rAssist{margin-top:var(--gapCase);background:linear-gradient(115deg,#1c2731,#12191f);border:1px solid #344757;border-radius:4px;padding:13px 15px}
+.ronin #rAssist .rLive{font:600 10px var(--mono);letter-spacing:.09em;color:#a3efda}
+.rLive:before{content:'';display:inline-block;background:#95edda;width:6px;height:6px;border-radius:50%;margin-right:5px}
+.ronin #rAssist .aiHeading small{margin-left:auto}
+#rAssist form{display:flex;gap:5px;background:#090f13;border:1px solid #506778;border-radius:3px;padding:4px 4px 4px 10px;margin:6px 0}
+#rAssist input{background:none;flex:1;min-width:0;font-size:14px;border:none}
+#dossier #rAssist form button{color:#11222b;padding:7px 11px;background:#def4ff;font-size:13px}
+#rAssist>small{display:block}
+#dossier #rAssist .rHint{margin-top:5px}
+#sourceText p a{color:#b1deee;text-decoration:underline}
+@media(min-width:1101px) and (max-width:1200px){
+ #dossier.ronin #caseAtlas button{min-width:26px;font-size:11px;padding:0 6px}
+}
+@media(max-height:800px){
+ .rMetrics{padding:10px 0}
+ #dossier .rLines button,#dossier .rLedger button{padding:9px 3px}
+ .rLines small{margin-top:1px}
+ .rFlow{padding:10px 0}
+ .rFlow small{padding-block:3px}
+ .ronin #rAssist{padding:10px 13px}
+ .rLines span,.rLedger span{font-size:15px}
+ #dossier .rSwitch,.rCount{padding:10px 12px;margin:11px 0}
+ #dossier.ronin .caseIntro{font-size:17px}
+}
+@media(max-width:960px){
+ #dossier.ronin #caseAtlas button{min-width:25px;padding-inline:6px;font-size:11px;gap:4px}
+ .rLedger small{font-size:11px}
+ .rMetrics{gap:11px}.rMetrics div+div{padding-left:11px}
+ .rMetrics strong{font-size:24px}
+}
+@media(max-width:760px) and (min-height:551px),(max-width:545px){
+ #dossier.ronin #caseAtlas button{height:28px;min-width:24px;padding:0 5px;font-size:11px}
+ #dossier.ronin[data-stage="0"] #fileBody h1{font-size:35px}
+ .rMetrics{padding:10px 0}
+ .rMetrics div{gap:7px}
+ #dossier .rLines button,#dossier .rLedger button{padding-block:10px}
+ .rLines span,.rLedger span{font-size:14px}
+ .rLines small,.rSwitch small{font-size:12px}
+ #rAssist input{font-size:16px}
+}
+@media(max-width:370px),(max-height:550px) and (min-width:546px) and (max-width:780px){
+ #dossier.ronin #caseAtlas button{min-width:19px;padding:0 4px;font-size:10px}
+ .rMetrics strong{font-size:21px}
+ #dossier.ronin .tourBtn svg,.rLedger button svg{display:none}
+ #dossier .rLedger button{grid-template-columns:auto 1fr}
+ #dossier .rSwitch{font-size:12px;gap:6px;padding:9px}
+ .rSwitch em{font-size:9px}
+}

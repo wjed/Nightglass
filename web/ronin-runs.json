@@ -1,0 +1,154 @@
+{
+  "prior": {
+    "points": [
+      {
+        "ref": "dutch",
+        "source": "dutch",
+        "claim": "The prosecutor alleges that nearly $450 million of the $625 million theft was laundered through Tornado Cash. This allegation establishes no return to Ronin."
+      },
+      {
+        "ref": "chain",
+        "source": "chain",
+        "claim": "Chainalysis reports a seizure of more than $30 million without confirming a transfer back to Ronin."
+      },
+      {
+        "ref": "doj",
+        "source": "doj",
+        "claim": "The ChipMixer seizure exceeded $46 million, with no Ronin-specific amount or transfer back to Ronin established."
+      },
+      {
+        "ref": "norway",
+        "source": "norway",
+        "claim": "Økokrim reports seizing almost NOK 60 million without confirming a transfer back to Ronin."
+      }
+    ],
+    "gap": "The excerpts do not establish distinct recoveries or how much reached Ronin.",
+    "followUp": "Request seizure inventories and transfer receipts to check for overlapping assets and payments to Ronin.",
+    "cliModel": "gpt-6.3-astra",
+    "kind": "audit",
+    "include": false,
+    "provider": "OpenAI Codex CLI",
+    "createdAt": "2026-12-28T20:31:33+00:00",
+    "passages": [
+      "fbi",
+      "assets",
+      "trace",
+      "chain",
+      "bridge",
+      "norway",
+      "filing",
+      "doj",
+      "dutch",
+      "dates",
+      "corp"
+    ],
+    "recorded": true
+  },
+  "updated": {
+    "points": [
+      {
+        "ref": "dutch",
+        "source": "dutch",
+        "claim": "Dutch prosecutors alleged that nearly $450 million of the $625 million theft was laundered through Tornado Cash, which does not establish a return to Ronin."
+      },
+      {
+        "ref": "chain",
+        "source": "chain",
+        "claim": "Chainalysis reported a seizure of more than $30 million without confirming a transfer to Ronin."
+      },
+      {
+        "ref": "doj",
+        "source": "doj",
+        "claim": "The ChipMixer seizure exceeded $46 million, with no Ronin share or transfer to Ronin established."
+      },
+      {
+        "ref": "norway",
+        "source": "norway",
+        "claim": "Økokrim reported seizing almost NOK 60 million, which alone does not establish a return to Ronin."
+      },
+      {
+        "ref": "oslo",
+        "source": "oslo",
+        "claim": "The court confiscated the entire earlier Norwegian seizure for Ronin Network, and Økokrim transferred that same pool to Ronin Network, counting once."
+      }
+    ],
+    "gap": "The excerpts do not establish whether the other reported seizures overlap or resulted in additional transfers to Ronin.",
+    "followUp": "Request seizure inventories and transfer receipts to reconcile the reported pools and verify recipients.",
+    "cliModel": "gpt-6.3-astra",
+    "kind": "audit",
+    "include": true,
+    "provider": "OpenAI Codex CLI",
+    "createdAt": "2026-12-28T20:31:42+00:00",
+    "passages": [
+      "fbi",
+      "assets",
+      "trace",
+      "chain",
+      "bridge",
+      "norway",
+      "filing",
+      "doj",
+      "dutch",
+      "dates",
+      "oslo",
+      "corp"
+    ],
+    "recorded": true
+  },
+  "brief": {
+    "points": [
+      {
+        "ref": "oslo",
+        "source": "oslo",
+        "claim": "Økokrim transferred the entire confiscated amount to Ronin Network."
+      },
+      {
+        "ref": "oslo",
+        "source": "oslo",
+        "claim": "Oslo District Court confiscated the full amount seized the previous year."
+      },
+      {
+        "ref": "norway",
+        "source": "norway",
+        "claim": "Økokrim reported seizing almost NOK 60 million in 2023."
+      },
+      {
+        "ref": "doj",
+        "source": "doj",
+        "claim": "The German ChipMixer seizure exceeded $46 million, with no Ronin-specific return documented."
+      },
+      {
+        "ref": "dutch",
+        "source": "dutch",
+        "claim": "Dutch prosecutors alleged that nearly $450 million was laundered through Tornado Cash, with no return established."
+      },
+      {
+        "ref": "bridge",
+        "source": "bridge",
+        "claim": "Ronin reported that Sky Mavis reimbursed outstanding liabilities separately from recovery efforts."
+      }
+    ],
+    "gap": "The exact value of the completed Norwegian transfer remains unspecified.",
+    "followUp": "Request Økokrim’s transfer receipt and reconcile it against the 2023 seizure inventory and confiscation order.",
+    "cliModel": "gpt-6.3-astra",
+    "kind": "brief",
+    "include": true,
+    "provider": "OpenAI Codex CLI",
+    "createdAt": "2026-12-28T20:31:51+00:00",
+    "passages": [
+      "fbi",
+      "assets",
+      "trace",
+      "chain",
+      "bridge",
+      "norway",
+      "filing",
+      "doj",
+      "dutch",
+      "dates",
+      "oslo",
+      "corp"
+    ],
+    "recorded": true
+  }
+}

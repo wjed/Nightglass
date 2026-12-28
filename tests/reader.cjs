@@ -115,4 +115,4 @@ run(async({page,shot,wait,size})=>{
   await page.reload();await page.waitForSelector('#loading[hidden]');
   assert.ok(!await page.$('.aiResult'));
   console.log('Intake and draft viewport checks, withdrawal and reload passed.');
-},'').catch(e=>{console.error(e);process.exitCode=1});
+},'#bank').catch(e=>{console.error(e);process.exitCode=1});

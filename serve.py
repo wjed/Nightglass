@@ -49,6 +49,10 @@ class Assets(SimpleHTTPRequestHandler):
                 return
             if self.path.partition('?')[0] == '/index.html':
                 tag = f'<meta name="nightglass-session" content="{self.server.token}">'
+                if self.server.live.ronin:
+                    tag += '<meta name="nightglass-ronin" content="ready">'
+                if self.server.live.index:
+                    tag += '<meta name="nightglass-bank" content="ready">'
                 page = (ROOT/'index.html').read_bytes().replace(b'<head>', b'<head>'+tag.encode())
                 self.send_response(200)
                 self.send_header('Content-Type','text/html; charset=utf-8')
@@ -140,7 +144,8 @@ def main():
             reader = Reader()
         except (OSError,ValueError,KeyError,CaseError):
             parser.error("Missing or changed documents. See README.md for the optional public document cache step.")
-        print("Live mode. Submitted questions and selected public passages go to OpenAI through Codex. Use only public material.")
+        print("Live cases:", ", ".join(name for name,index in [('Ronin',reader.ronin),('Bangladesh Bank',reader.index)] if index))
+        print("Submitted questions and selected public passages go to OpenAI through Codex. Use only public material.")
     try:
         server = bind(args.port, 8766 if reader else PORT)
     except OSError as exc:

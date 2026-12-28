@@ -130,4 +130,4 @@ session(async({page,shot,wait,size})=>{
     }
   }
   console.log('All stages at 12 desktop, tablet, phone and landscape sizes passed.');
-},'').catch(e=>{console.error(e);process.exitCode=1});
+},'#bank').catch(e=>{console.error(e);process.exitCode=1});

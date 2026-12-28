@@ -201,12 +201,29 @@ def validate(result, data, rows):
 
 class Reader:
     def __init__(self):
-        self.index = read_case()
+        from ronin_ai import load_packet
+        try:
+            self.ronin = load_packet()
+        except (OSError, ValueError, KeyError):
+            self.ronin = None
+        try:
+            self.index = read_case()
+        except (OSError, ValueError, KeyError, CaseError):
+            if not self.ronin:
+                raise
+            self.index = None
         self.lock = Lock()
         self.starts = []
 
     def ask(self, raw):
-        data = parse(raw)
+        ronin = isinstance(raw,dict) and raw.get('case')=='ronin'
+        if ronin:
+            from ronin_ai import parse as parse_ronin, analyze
+            data = parse_ronin(raw)
+        else:
+            data = parse(raw)
+            if not self.index:
+                raise CaseError('The Bangladesh Bank cache is unavailable.')
         if not self.lock.acquire(blocking=False):
             raise CaseError('One case request is already running.')
         try:
@@ -215,6 +232,8 @@ class Reader:
             if len(self.starts)>=6:
                 raise CaseError('Pause for a minute before asking more questions.')
             self.starts.append(now)
+            if ronin:
+                return analyze(self.ronin,data)
             rows = select(self.index,data['include'],data['lead'])
             result = validate(run_codex(prompt(data,rows),schema(rows)),data,rows)
             keys = {row['source'] for row in rows.values()}

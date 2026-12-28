@@ -29,6 +29,17 @@ server.listen(0,'127.0.0.1',async()=>{
       assert.equal(await page.$eval('#bootProgress',el=>el.value),7);
       await page.click('[data-do="next"]');
       assert.match(await page.$eval('#fileBody',e=>e.innerText),/\$101M/);
+      await page.goto(origin+'/',{waitUntil:'domcontentloaded'});
+      await page.waitForSelector('#loading[hidden]');
+      assert.match(await page.$eval('#fileBody',e=>e.innerText),/Ronin Bridge/);
+      assert.equal(await page.$('#rQuestion'),null);
+      await page.click('[data-r="step2"]');
+      await page.click('[data-r="model-audit"]');
+      assert.equal(await page.$$eval('.rResponse article',es=>es.length),4);
+      await page.click('[data-r="sources"]');
+      await page.click('#reader a[href*="view=bank"]');
+      await page.waitForSelector('.sourceRow');
+      assert.match(await page.$eval('#fileBody',e=>e.innerText),/Bangladesh Bank/);
       await page.goto(origin+'/#explore',{waitUntil:'domcontentloaded'});
       await page.waitForSelector('#loading[hidden]');
       assert.equal(page.url(),origin+'/web/#explore');
@@ -54,6 +65,11 @@ server.listen(0,'127.0.0.1',async()=>{
       });
       await fallback.goto(origin+'/web/');
       await fallback.waitForSelector('#readWithoutMap:not([hidden])');
+      await Promise.all([fallback.waitForNavigation(),fallback.click('#readWithoutMap')]);
+      assert.equal(fallback.url(),origin+'/web/ronin-brief.html');
+      assert.match(await fallback.$eval('body>h1',e=>e.innerText),/Norway reports one transfer/);
+      await fallback.goto(origin+'/web/#bank');
+      await fallback.waitForSelector('#readWithoutMap:not([hidden])');
       await fallback.click('#readWithoutMap');
       const frame=await (await fallback.waitForSelector('iframe')).contentFrame();
       await frame.waitForSelector('main');
@@ -61,7 +77,7 @@ server.listen(0,'127.0.0.1',async()=>{
       for(const id of ['Bangladesh Bank','#842','$81M','10.5281/zenodo.11108195','presumed innocent'])assert.ok(brief.includes(id),id);
       assert.doesNotMatch(brief,/Lazarus|WannaCry|Sony Pictures/);
       assert.ok(requests.every(url=>url.startsWith(origin+'/')));
-      assert.equal(requests.filter(url=>url.endsWith('/archive.json')).length,1);
+      assert.ok(requests.filter(url=>url.endsWith('/archive.json')).length>=1);
       await fallback.close();
       const missing=await page.browser().newPage();
       await missing.setRequestInterception(true);

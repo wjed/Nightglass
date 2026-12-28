@@ -1,81 +1,35 @@
 # Nightglass
 
-**[Open the Bangladesh Bank investigation](https://wjed.github.io/Nightglass/)** · [Print-ready brief](https://wjed.github.io/Nightglass/previews/Bangladesh.html) · [Structured example](previews/Bangladesh.json) · [Run locally](#launch-and-restart)
+**[Investigate the Ronin Bridge heist](https://wjed.github.io/Nightglass/)** · [Printable brief](https://wjed.github.io/Nightglass/web/ronin-brief.html) · [Run locally](#launch-and-restart) · [Bangladesh Bank](BANK.md) · [Historical archive](ARCHIVE.md)
 
-Prosecutors alleged a $951 million attempted theft. A supervisor needs a loss figure. What can an analyst support with the records in front of them? [Federal indictment, Act 6](https://www.justice.gov/d9/press-releases/attachments/2021/02/17/dprk_hacking_-_indictment_0_0.pdf#page=17).
+The [FBI](https://www.fbi.gov/news/press-releases/fbi-statement-on-attribution-of-malicious-cyber-activity-posed-by-the-democratic-peoples-republic-of-korea) valued the theft at $620 million. A supervisor asks how much was actually returned. Which numbers can go in the brief?
 
-[![Nightglass showing the Bangladesh Bank investigation on a color Earth](previews/Nightglass.png)](https://wjed.github.io/Nightglass/)
+[![Nightglass showing the Ronin case and Sky Mavis incorporation in Singapore](previews/Ronin.png)](https://wjed.github.io/Nightglass/)
 
-Nightglass is an independent prototype for investigating a historical case from a 3D globe. Ask a question, inspect the supporting text, move to the institution involved and prepare a cited supervisor brief.
+## Run the investigation
 
-| Experience | How to open it | What happens |
-|---|---|---|
-| **Live on your machine** | [Start Nightglass Live.cmd](<Start Nightglass Live.cmd>) or `python serve.py --live` after [setup](#launch-and-restart) | Your submitted question and selected passages go to OpenAI through the signed-in Codex CLI. You can generate a new brief. |
-| **[Public demo](https://wjed.github.io/Nightglass/)** | GitHub Pages or [Start Nightglass.cmd](<Start Nightglass.cmd>) | Offline workflow with two labeled, previously generated examples. Visitors have no access to the presenter's account. |
+1. **Heist** opens on Singapore. Choose **Tour** or select any of eight countries. The globe shows organizations, legal ties and investigative roles. A country marker says nothing about a wallet’s location, an attack origin or the physical path of money.
+2. **Trace** shows one [reported cross-chain example](https://www.chainalysis.com/blog/axie-infinity-ronin-bridge-dprk-hack-seizure/). In live mode ask “Read the Dutch source in English. Was the nearly $450 million returned to victims?” Open the citation to check the Dutch wording behind the answer. [Prosecutors](https://www.om.nl/actueel/nieuws/2024/03/27/64-maanden-cel-geeist-tegen-mastermind-cryptomixer-tornado-cash) alleged laundering. The figure cannot establish a return.
+3. **Audit** starts with eight records. Select **Audit with OpenAI** locally or **Play recorded audit** on the public site. Read the [2023 seizure notice](https://www.okokrim.no/record-cryptocurrency-seizure-in-the-axie-case.6585495-549344.html). Select **Add the new record** and run the audit again. The [June 2024 notice](https://www.okokrim.no/nok-60-million-confiscated-in-the-axie-case.6671030-549344.html) reports transfer of the assets seized the year before. Compare the earlier assessment with the new finding. Count the Norwegian assets once. [See the comparison](previews/RoninAudit.png).
+4. **Brief** lets you generate a draft or view the recorded nine-record draft. Check the findings and proposed follow-up before saving HTML or JSON. Withholding the notice clears dependent outputs. A zero count means no pool is documented as returned in the selected material. The worldwide amount remains unknown in either selection.
 
-## Try the live investigation
+**Sources** opens the records and links to the [bank case](https://wjed.github.io/Nightglass/#bank) and [explorer](https://wjed.github.io/Nightglass/#explore). **F** toggles full screen.
 
-1. Use **Tour** to visit the United States, Philippines, Sri Lanka and Bangladesh, or select a country. The globe shows the account owner, custodian and destinations at country level. It makes no claim about attacker location or physical routes.
-2. In **Review**, select **Check the FBI affidavit**. Ask “What happened to the $20 million sent to Sri Lanka?” A live finding has a citation, supporting quote and, where relevant, a country button. Choose the citation to see the full selected paragraph with the extract highlighted, its retrieval time and a link to the original.
-3. Select **Brief this question** and **Generate brief**. Alternatively, choose a lead and generate a draft from **Brief**. **Save AI brief** exports the generated assessment with reviewed case figures for comparison. **JSON** includes the source hashes, passage IDs and generated findings. Review before relying on either.
-4. Exclude the affidavit or change leads. The previous draft is invalidated. Try “What was the final net loss after all recoveries?” The selected material cannot establish a final number.
+## What OpenAI does
 
-On the public site, use **Brief → Replay** for a fresh start, then **View recorded answer** in Intake. Include the affidavit in Review, leave **Reconstruct the delay** selected and choose **Brief → View recorded AI brief**. The two [recordings](web/recordings.js) match specific evidence selections. They retain the generated text, source locators and timestamps. Local receipts and verbatim extracts are omitted. [Recorded brief](https://wjed.github.io/Nightglass/previews/AI.html) · [Live intake](previews/Live.png) · [Recorded answer](previews/Recorded.png)
+**Local live mode** sends the submitted question and selected public passages to OpenAI through the signed-in Codex CLI. It uses the sign-in’s plan allowance. [The reader](ronin_ai.py) requests cited findings, a limitation and a proposed records check. Each run starts fresh. The app checks source membership and literal excerpts against normalized text. A matching quote can still be misinterpreted. Review each claim against its original.
 
-## What the model reads
+**GitHub Pages and the offline launcher** replay [three saved runs](web/ronin-runs.json). There is no model connection or free-form Q&A there. The recordings keep generated text, references, timestamps and CLI-reported model labels. They omit the local receipts and quoted inputs. Model routing is not independently verified. The [count and status rules](web/ronin-report.js) are written into the case, separate from the generated text. No model independently discovers or verifies transactions.
 
-[Preparation](tools/cache_case.py) extracts ten passages from five public documents. It normalizes whitespace and pins the extracted text by SHA-256. The [local reader](case_ai.py) supplies the applicable passages to [Codex in non-interactive mode](https://developers.openai.com/codex/noninteractive/) for each request. This is a bounded selection of original text. The model does not browse the internet or search every page of the filings.
+[Document preparation](tools/cache_ronin.py) selects 12 passages across [nine records](web/ronin-sources.json), or 11 across eight with the transfer notice withheld. Seven originals stay in a local cache with retrieval times and SHA-256 receipts. FBI and DOJ blocked unattended retrieval, so the script includes two short manually checked government excerpts. The DOJ description of partner countries is map background beyond the selected excerpt. The model sees only the supplied passages. It cannot review the full filings, search the web or access a live chain.
 
-| Passages | Scope |
-|---|---|
-| F1–F2 and J1–J2 | Two paragraphs each from the 2016 Fed statement and 2019 joint statement |
-| I6 | Federal indictment, PDF p. 17, Act 6 |
-| A144–A146 | FBI affidavit, PDF pp. 60–61, only with the affidavit included |
-| C1–C2 | Two paragraphs from the civil opinion about the timing of the holds, only for the timing lead |
+The [FBI affidavit, p. 24](https://www.justice.gov/opa/press-release/file/1574581/dl#page=24) and [DOJ announcement](https://www.justice.gov/archives/opa/pr/justice-department-investigation-leads-takedown-darknet-cryptocurrency-mixer-processed-over-3) concern a wider mixer investigation. The [operator’s reimbursement figures](https://blog.roninchain.com/p/the-ronin-bridge-is-open-) concern liabilities to users. These sources have different scopes. Dollar figures may reflect different valuations, seizures may overlap, and charges remain allegations. This retrospective exercise uses selected 2022–2024 material. It makes no claim about current recoveries, what investigators knew at the time, agency use or endorsement.
 
-The DOJ press release is background only. Its automated retrieval returned a verification page. The model receives no release text, archive rows, analyst notes or previous chat. **Brief this question** reuses the question as an editable focus. Each submission uses your Codex allowance. The model label, when available, comes from the CLI. This app does not independently verify provider routing.
-
-Live requests run one at a time from a loopback-only server with a per-launch token, same-origin checks, rate limit and timeout. The CLI runs in a temporary directory with a read-only sandbox, ephemeral sessions, web search disabled and tools such as shell, apps and browser disabled. The app checks each finding's source and short quote against the selected text. That cannot establish that an interpretation is correct. Generated claims, limitations and suggested follow-ups need human review. No request goes to a bank or agency.
-
-Use only public questions. The local launcher sends the text you submit to OpenAI. It does not store a question history. Browser memory holds outputs until cleared or reloaded. Exports may contain generated text reflecting the question. Keep the server local, never forward its port, and stop it after the demonstration.
-
-## Walk through the case
-
-1. **Intake.** Select the country marker to inspect the filing. **Sources** opens six public documents and their limitations. The globe locates institutions at country level. It shows no attacker locations or transmission paths.
-2. **[Payments](previews/Evidence.png).** Select each figure. The New York Fed held the account. The indictment describes roughly $81M in transfers to the Philippines and $20M to Sri Lanka. Adding the attempted amount to these transfers would double count.
-3. **[Review](previews/Review.png).** Pause on [Indictment only](previews/Link.png). The loss is unknown. Select **Check the FBI affidavit**. The agent describes a $20M payment stopped before the beneficiary received it and an initial loss of about $81M. Remove the affidavit and the estimate disappears from the brief. The final balance after recoveries remains unknown in these records. [Affidavit, ¶144](https://www.justice.gov/opa/press-release/file/1092091/dl#page=60) · [Joint recovery statement](https://www.newyorkfed.org/newsevents/statements/2019/0201-2019).
-4. **[Leads](previews/Leads.png).** Choose between checking the timing of account holds and reconciling recoveries. The timing issue comes from a civil allegation recounted in a [New York appellate opinion](https://www.nycourts.gov/reporter/3dseries/2024/2024_01112.htm). It remains unresolved here. The proposed follow-up changes with your choice.
-5. **[Brief](previews/Judgment.png).** Inspect the judgment and citations. **Save brief** exports printable HTML. **JSON** preserves the source selection, query, receiver IDs, calculations, uncertainty and lead. **Replay** returns to intake with the affidavit excluded. It keeps your local note and disables its inclusion in the brief.
-
-Use **F** for full screen. Left and right arrows move through the case, or rotate Earth when the globe has focus. **Esc** closes an open panel or returns to intake. [Laptop](previews/BriefSlide.png) · [Phone](previews/Phone.png) · [Mobile review](previews/PhoneReview.png) · [Export preview](previews/Report.png)
-
-## Possible API architecture
-
-The live implementation uses Codex with a structured response schema. The table describes a possible future API implementation. On the offline site expand **How this would work** at any stage to see the proposed instruction, example fields and analyst check. Change the payment, evidence or lead to change the example. [Local implementation](web/workflow.js).
-
-| Stage | Proposed integration | Human or application check |
-|---|---|---|
-| Intake | [File search](https://developers.openai.com/api/docs/guides/tools-file-search/) retrieves the relevant filing. | Confirm the account owner and page. |
-| Payments | [Structured Outputs](https://developers.openai.com/api/docs/guides/structured-outputs/) separates amounts by status. | Check each amount against the filing. Code sums transferred amounts only. |
-| Review | [GPT-6.3 Astra](https://openai.com/index/introducing-gpt-6-3-astra/) challenges a proposed loss figure against the available passages. | Require a source for each conclusion. Remove any estimate that loses its support. |
-| Leads | [Function calling](https://developers.openai.com/api/docs/guides/function-calling/) prepares a draft records request. | A human decides whether to pursue it. No sending function is available. |
-| Brief | The [Responses API](https://developers.openai.com/api/docs/guides/text/) drafts from reviewed findings. | Review the citations and unknowns before releasing anything. |
-
-A pilot could measure citation accuracy, payment status errors, unsupported conclusions after evidence removal and time to a reviewed brief against a manual baseline. This demo makes no claim about operational performance, agency approval or product availability in a particular environment.
-
-**Public demonstration material only.** The evidence selection, lead and note persist unencrypted in browser storage on this origin. Other pages on the same origin can access it. Notes are excluded from exports unless you opt in under **Leads**. Reload resets that permission. There is no authentication, audit trail or case isolation.
-
-## Reading the evidence
-
-The [New York Fed statement](https://www.newyorkfed.org/newsevents/statements/2016/0311-2016) distinguishes message authentication from a compromise of its systems. The [DOJ announcement](https://www.justice.gov/archives/opa/pr/three-north-korean-military-hackers-indicted-wide-ranging-scheme-commit-cyberattacks-and) describes FBI participation and the broader prosecution. The filings are related and cannot be counted as independent confirmations. Charges are allegations. Defendants are presumed innocent unless proven guilty.
-
-This is a retrospective selection through February 2024, with a May 2024 incident archive. The documents were published at different times. [Editorial summaries and locators](web/case-file.js) were checked on 27 December 2026 UTC. The link to EuRepoC #842 is an editorial match by organization, date and context. Its two Bangladesh receiver rows represent one incident. This reconstruction makes no claim about what investigators knew in 2016.
-
-The [archive guide](ARCHIVE.md) covers the wider historical dataset, query comparisons, local case workspace, fictional exercise and separate IC3 complaint view. None supplies evidence for the bank brief except the selected #842 archive fields.
+Use public material only. The local server checks origin and a per-launch token, limits concurrency and request frequency, and runs Codex in an ephemeral, read-only session with tools disabled. Do not forward its port. Ronin answers clear on reload. Exported files may contain generated text and short quotes. The bank and archive have separate local storage settings. This prototype has no user authentication or secure case isolation.
 
 ## Launch and restart
 
-**Live prerequisites.** Use Python 3.10+, a current Codex CLI signed in with ChatGPT, network access and the prepared cache on the presenting machine. A fresh clone or ZIP excludes the cache. With Requests, PyMuPDF and Beautiful Soup available, run `python tools/cache_case.py --fetch` once to fetch the five public documents. Running the same script without `--fetch` rebuilds from cached originals. If the extracted wording changes, review it against the original before accepting any new digest. No key is needed. The default live address is [127.0.0.1:8766](http://127.0.0.1:8766/). Keep the console open. Stop with **Ctrl+C** and rerun the same launcher to restart.
+**Live prerequisites.** Use Python 3.10+, a current Codex CLI signed in with ChatGPT, network access and the prepared cache on the presenting machine. A fresh clone or ZIP excludes the cache. With Requests, PyMuPDF and Beautiful Soup available, run `python tools/cache_ronin.py --fetch` for the seven Ronin originals. For the separate bank case use `python tools/cache_case.py --fetch` for its five documents. Omit `--fetch` to rebuild from local files. Either cache works on its own. Check the list of live cases at startup. An unprepared case uses its recordings. If the extracted wording changes, review it against the original before accepting any new digest. Start with **Start Nightglass Live.cmd** or `python serve.py --live`. No API key is needed. The default live address is [127.0.0.1:8766](http://127.0.0.1:8766/). Keep the console open. Stop with **Ctrl+C** and rerun the same launcher to restart.
 
 **Offline prerequisites.** No Codex, document cache or third-party Python modules required.
 
@@ -91,7 +45,7 @@ python serve.py
 
 Use `python3` if your system uses that name. Keep the console open. The server binds only to [127.0.0.1](http://127.0.0.1:8765/) and prints an alternate address if port 8765 is occupied. Press **Ctrl+C** in its console to stop, then run the launcher again to restart. **Ctrl+Shift+R** reloads an open tab after changes and clears temporary events.
 
-**Static hosting.** The repository root opens `./web/` and preserves query parameters and the `#explore` shortcut. For GitHub Pages, the [branch publishing source](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site) is `main` and `/ (root)`. Other static hosts can serve `web/` directly. No build command is needed. For a presentation, open the site ahead of time so the roughly 27 MB of map assets and data can load. Keep the local launcher or [standalone brief](previews/Bangladesh.html) available as a backup. If WebGL is unavailable, the app offers a sample brief with the affidavit included and no saved notes.
+**Static hosting.** The repository root opens `./web/` and preserves query parameters and the `#bank` and `#explore` shortcuts. For GitHub Pages, the [branch publishing source](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site) is `main` and `/ (root)`. Other static hosts can serve `web/` directly. No build command is needed. For a presentation, open the site ahead of time so the roughly 27 MB of map assets and data can load. Keep the local launcher or [standalone brief](web/ronin-brief.html) available as a backup. If WebGL is unavailable, the app offers the corresponding printable case brief.
 
 ## Historical source and counting
 
@@ -117,7 +71,8 @@ European Repository of Cyber Incidents (EuRepoC). (2024). *Global Dataset of Cyb
 With the server running, execute these commands from the project folder.
 
 ```powershell
-node tests/reader.cjs  # Recorded workflow on offline server
+node tests/ronin.cjs   # Recorded audits and draft, both exports, 12 viewports
+node tests/reader.cjs  # Bangladesh Bank recorded workflow
 node tests/dossier.mjs
 node tests/dossier.cjs
 node tests/pages.cjs
@@ -136,7 +91,7 @@ node tests/briefing.cjs
 node tests/archive.cjs
 ```
 
-For the live server, run `python tests/test_case_ai.py` with the prepared cache to check document selection, citation rejection, abstention handling, request limits and origin checks. Run `node tests/reader.cjs --fixture` with the live launcher at port 8766 to exercise the UI with intercepted test responses. Neither performs inference. **Only** `node tests/reader.cjs --live` submits a real question and brief to OpenAI. It uses your plan allowance and the answers can vary.
+For the live server, run `python tests/test_ronin.py` and `python tests/test_case_ai.py` with the respective prepared caches to check document selection, citation rejection, abstention handling, request limits and origin checks. Run `node tests/reader.cjs --fixture` with the live launcher at port 8766 to exercise the UI with intercepted test responses. These checks perform no inference. **Live tests** `node tests/ronin.cjs --live` and `node tests/reader.cjs --live` each submit a real question and brief to OpenAI. These use your plan allowance and the answers can vary.
 
 Browser checks use existing Chrome and Puppeteer Core. Override `CHROME_PATH`, `PUPPETEER_CORE` or `NIGHTGLASS_URL` if needed. Use a bare origin without a trailing slash. The dossier tests exercise both receiver IDs, eight brief combinations, 120 workflow examples, globe selection, evidence withdrawal, switching leads, note visibility, replay, reload and HTML and JSON exports. They check all five stages at 12 viewport sizes in Chrome and reject unexpected external requests.
 

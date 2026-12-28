@@ -4,7 +4,7 @@ import {recordings} from './recordings.js';
 import {icon} from './icons.js';
 
 const session=document.querySelector('meta[name="nightglass-session"]')?.content;
-export const liveMode=!!session;
+export const liveMode=!!session&&!!document.querySelector('meta[name="nightglass-bank"]');
 const examples=[
   recordings.ask.question,
   'What did the New York Fed actually hold, and which amounts were sent overseas?',

@@ -1,6 +1,7 @@
 import {icon} from './icons.js';
 import {createGlobe} from './globe.js';
 import {historical} from './archive.js';
+import {createRonin,bankRoute} from './ronin.js';
 import {createDossier} from './dossier.js';
 import {cities,regions,types,events,timestamp,start,day,end} from './scenario.js';
 
@@ -379,7 +380,8 @@ async function init(){
   $('reportFoot').innerHTML='<b>2025 IC3 Annual Report</b><span>Top 20 countries outside the U.S. by complaint count. Reports may include duplicates and do not establish attack locations.</span>'+url(report.url,'View source (PDF)');
   bind();mode(false);
   if(archive)try{
-    dossier=createDossier(data,archive.index,globe,{pause,closeMenus,options});
+    dossier=bankRoute()?createDossier(data,archive.index,globe,{pause,closeMenus,options}):
+      await createRonin(data,globe,{pause,closeMenus,options});
     $('openFile').hidden=false;
     $('openFile').onclick=()=>dossier.open();
     if(location.hash!=='#explore')dossier.open();
@@ -403,6 +405,13 @@ init().catch(async error=>{
   $('bootProgress').hidden=true;
   $('bootText').textContent='Map unavailable. '+error.message;
   // The public brief remains readable even when graphics acceleration is disabled.
+  const button=$('readWithoutMap');
+  if(!bankRoute()){
+    button.hidden=false;
+    button.textContent='Read the Ronin Bridge brief without 3D';
+    button.onclick=()=>{location.href='./ronin-brief.html'};
+    return;
+  }
   try{
     const [data,{buildIndex},{caseRecord,buildReport},{caseHTML}]=await Promise.all([
       recordsFile,import('./query.js'),import('./case-file.js'),import('./case-report.js')
@@ -410,7 +419,6 @@ init().catch(async error=>{
     if(!data)return;
     const record=caseRecord(data,buildIndex(data));
     const brief=buildReport(record,{include:true,lead:'holds',share:false},new Date().toISOString());
-    const button=$('readWithoutMap');
     button.hidden=false;
     button.textContent='Read the Bangladesh Bank brief without 3D';
     button.onclick=()=>{
